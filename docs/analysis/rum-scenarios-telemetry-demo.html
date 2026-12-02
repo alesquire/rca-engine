@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUM Scenarios Demo</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #333; padding: 20px; }
+        h1 { margin-bottom: 8px; }
+        h1 small { font-weight: normal; color: #888; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-top: 16px; }
+        .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+        .card h2 { font-size: 15px; color: #1a73e8; margin-bottom: 4px; }
+        .card .ref { font-size: 11px; color: #999; margin-bottom: 8px; }
+        .card p { font-size: 13px; margin-bottom: 10px; color: #555; }
+        button { padding: 6px 14px; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; font-size: 13px; margin: 2px; }
+        button:hover { background: #e8f0fe; }
+        button.dead { cursor: default; opacity: 0.5; }
+        input, select { padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; margin: 2px; }
+        .log { background: #f9f9f9; border: 1px solid #eee; border-radius: 4px; padding: 8px; margin-top: 8px;
+               font-family: monospace; font-size: 11px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; }
+        .badge.green { background: #e6f4ea; color: #1e7e34; }
+        .badge.red { background: #fce8e6; color: #c5221f; }
+        .badge.yellow { background: #fef7e0; color: #b06000; }
+        .masked { background: #333; color: #333; border-radius: 3px; user-select: none; }
+        .funnel-bar { height: 20px; background: #4285f4; border-radius: 3px; margin: 2px 0; transition: width 0.5s; }
+        #frustration-zone { min-height: 50px; border: 2px dashed #ccc; border-radius: 6px; display: flex;
+                           align-items: center; justify-content: center; color: #aaa; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<h1>RUM Scenarios Demo <small>app v2.4.1 | session started <span id="session-start"></span></small></h1>
+<div class="grid">
+
+    <!-- 4.1 Page Load & Navigation -->
+    <div class="card">
+        <h2>4.1 Page Load & Navigation Performance</h2>
+        <div class="ref">Web Vitals, Navigation Timing API</div>
+        <p>Metrics captured automatically on page load using browser Performance API.</p>
+        <div class="log" id="log-perf">Measuring...</div>
+    </div>
+
+    <!-- 4.2 Resource & Network Monitoring -->
+    <div class="card">
+        <h2>4.2 Resource & Network Monitoring</h2>
+        <div class="ref">Resource Timing API, XHR/fetch interception</div>
+        <p>Each HTTP request is captured with timing, status, and size.</p>
+        <button onclick="demoFetch('/api/products', 200, 120)">GET /api/products (200)</button>
+        <button onclick="demoFetch('/api/orders', 500, 2300)">POST /api/orders (500)</button>
+        <button onclick="demoFetch('/api/search', 200, 45)">GET /api/search (200)</button>
+        <div class="log" id="log-resource"></div>
+    </div>
+
+    <!-- 4.3 Session Tracking -->
+    <div class="card">
+        <h2>4.3 User Session Tracking</h2>
+        <div class="ref">Session ID, inactivity timeout, max duration</div>
+        <p>Session: <code id="session-id"></code></p>
+        <p>Status: <span class="badge green" id="session-status">ACTIVE</span>
+           | Idle: <span id="idle-time">0s</span>
+           | Views: <span id="view-count">1</span>
+           | Actions: <span id="action-count">0</span></p>
+        <button onclick="simulateNavigation()">Navigate to /checkout</button>
+        <button onclick="simulateNavigation()">Navigate to /profile</button>
+        <div class="log" id="log-session"></div>
+    </div>
+
+    <!-- 4.4 User Action Capture -->
+    <div class="card">
+        <h2>4.4 User Action Capture</h2>
+        <div class="ref">DOM event listeners, action naming from element attributes</div>
+        <p>Every click is auto-captured with element selector, text, and timing.</p>
+        <button data-action-name="Add to Cart">Add to Cart</button>
+        <button data-action-name="Submit Order">Submit Order</button>
+        <button data-action-name="Apply Coupon">Apply Coupon</button>
+        <input type="text" placeholder="Search products..." data-action-name="Search Input">
+        <div class="log" id="log-actions"></div>
+    </div>
+
+    <!-- 4.5 Error & Crash Tracking -->
+    <div class="card">
+        <h2>4.5 Error & Crash Tracking</h2>
+        <div class="ref">window.onerror, unhandled promise rejections, HTTP errors</div>
+        <p>Errors are captured with stack trace, grouped by fingerprint.</p>
+        <button onclick="triggerJSError()">Trigger TypeError</button>
+        <button onclick="triggerPromiseError()">Trigger Promise Rejection</button>
+        <button onclick="triggerCustomError()">Report Custom Error</button>
+        <div class="log" id="log-errors"></div>
+    </div>
+
+    <!-- 4.6 Distributed Tracing -->
+    <div class="card">
+        <h2>4.6 Frontend-to-Backend Distributed Tracing</h2>
+        <div class="ref">W3C traceparent header injection</div>
+        <p>Trace context is injected into outgoing HTTP requests.</p>
+        <button onclick="demoTrace()">POST /api/checkout (with trace)</button>
+        <div class="log" id="log-trace"></div>
+    </div>
+
+    <!-- 4.7 Version & Release Management -->
+    <div class="card">
+        <h2>4.7 Version & Release Management</h2>
+        <div class="ref">Deployment tracking, crash-free rate</div>
+        <p>All telemetry is tagged with app version. Release health is tracked.</p>
+        <div class="log" id="log-version"></div>
+    </div>
+
+    <!-- 4.8 Privacy & Data Protection -->
+    <div class="card">
+        <h2>4.8 Privacy & Data Protection</h2>
+        <div class="ref">PII masking, beforeSend scrubbing</div>
+        <p>Sensitive fields are masked before telemetry leaves the browser.</p>
+        <div style="margin: 6px 0;">
+            <label>Email: <input type="email" id="pii-email" value="john@example.com"></label>
+            <label>Card: <input type="text" id="pii-card" value="4111-2222-3333-4444"></label>
+        </div>
+        <button onclick="demoPiiMasking()">Capture with PII masking</button>
+        <div class="log" id="log-privacy"></div>
+    </div>
+
+    <!-- 4.11 Frustration & Struggle Detection -->
+    <div class="card">
+        <h2>4.11 Frustration & Struggle Detection</h2>
+        <div class="ref">Rage clicks, dead clicks, thrashed cursor</div>
+        <p>Click the dead button rapidly (3+ times) to trigger rage click detection.</p>
+        <div id="frustration-zone">
+            <button class="dead" id="dead-btn">Submit Payment</button>
+        </div>
+        <p style="margin-top:6px;">Frustration score: <strong id="frustration-score">0</strong>/100</p>
+        <div class="log" id="log-frustration"></div>
+    </div>
+
+    <!-- 4.12 Tagless Autocapture -->
+    <div class="card">
+        <h2>4.12 Tagless Autocapture</h2>
+        <div class="ref">Every interaction captured without explicit instrumentation</div>
+        <p>All interactions below are captured automatically — no tracking code added.</p>
+        <button>Untracked Button A</button>
+        <button>Untracked Button B</button>
+        <select><option>Option 1</option><option>Option 2</option><option>Option 3</option></select>
+        <input type="checkbox" id="ac-check"><label for="ac-check"> Toggle feature</label>
+        <div class="log" id="log-autocapture"></div>
+    </div>
+
+    <!-- 4.13 Feature Flag & Experiment Correlation -->
+    <div class="card">
+        <h2>4.13 Feature Flag & Experiment Correlation</h2>
+        <div class="ref">Flag evaluation recorded on all subsequent events</div>
+        <p>Toggle flags to see how telemetry is tagged with active variants.</p>
+        <label><input type="checkbox" id="flag-new-checkout" onchange="evaluateFlag(this, 'new-checkout-v2')"> new-checkout-v2</label>
+        <label><input type="checkbox" id="flag-dark-mode" onchange="evaluateFlag(this, 'dark-mode')"> dark-mode</label>
+        <div class="log" id="log-flags"></div>
+    </div>
+
+    <!-- 4.3 Conversion Funnel -->
+    <div class="card">
+        <h2>Business: Conversion Funnel Tracking</h2>
+        <div class="ref">Funnel analysis, drop-off detection, A/B correlation</div>
+        <p>Simulate user progression through a purchase funnel.</p>
+        <button onclick="advanceFunnel()">Next Funnel Step</button>
+        <button onclick="resetFunnel()">Reset</button>
+        <div id="funnel-viz" style="margin-top:8px;"></div>
+        <div class="log" id="log-funnel"></div>
+    </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// RUM SDK Simulation
+// ═══════════════════════════════════════════════════════
+
+const APP_VERSION = '2.4.1';
+const SESSION_INACTIVITY_TIMEOUT = 15 * 60 * 1000;
+const SESSION_MAX_DURATION = 4 * 3600 * 1000;
+
+const state = {
+    sessionId: crypto.randomUUID(),
+    sessionStart: Date.now(),
+    lastActivity: Date.now(),
+    viewCount: 1,
+    actionCount: 0,
+    errorGroups: new Map(),
+    activeFlags: {},
+    frustrationClicks: [],
+    frustrationScore: 0,
+    funnelStep: 0,
+    funnelSteps: ['Landing', 'Browse Catalog', 'Add to Cart', 'Checkout', 'Payment', 'Confirmation']
+};
+
+// ── Helpers ──
+function log(id, msg) {
+    const el = document.getElementById(id);
+    const ts = new Date().toISOString().slice(11, 23);
+    el.textContent += `[${ts}] ${msg}\n`;
+    el.scrollTop = el.scrollHeight;
+}
+
+function generateTraceId() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)))
+        .map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function generateSpanId() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(8)))
+        .map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ── 4.1 Page Load & Navigation ──
+function measurePerformance() {
+    const el = document.getElementById('log-perf');
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (!nav) { el.textContent = 'Navigation Timing not available'; return; }
+
+    const metrics = {
+        'DNS Lookup': `${(nav.domainLookupEnd - nav.domainLookupStart).toFixed(1)}ms`,
+        'TCP Connect': `${(nav.connectEnd - nav.connectStart).toFixed(1)}ms`,
+        'TTFB': `${nav.responseStart.toFixed(1)}ms`,
+        'DOM Interactive': `${nav.domInteractive.toFixed(1)}ms`,
+        'DOM Content Loaded': `${nav.domContentLoadedEventEnd.toFixed(1)}ms`,
+        'Load Event': `${nav.loadEventEnd.toFixed(1)}ms`
+    };
+
+    let out = 'Navigation Timing:\n';
+    for (const [k, v] of Object.entries(metrics)) out += `  ${k}: ${v}\n`;
+
+    // Web Vitals (simulated FCP/LCP from paint entries)
+    const paints = performance.getEntriesByType('paint');
+    const fcp = paints.find(p => p.name === 'first-contentful-paint');
+    if (fcp) out += `\nWeb Vitals:\n  FCP: ${fcp.startTime.toFixed(1)}ms`;
+
+    // CLS observation
+    out += '\n  CLS: observing...';
+    out += '\n  INP: observing (interact to measure)';
+
+    el.textContent = out;
+
+    // Observe CLS
+    if ('PerformanceObserver' in window) {
+        let clsValue = 0;
+        const clsObs = new PerformanceObserver(list => {
+            for (const entry of list.getEntries()) {
+                if (!entry.hadRecentInput) clsValue += entry.value;
+            }
+            el.textContent = el.textContent.replace(/CLS: .*/, `CLS: ${clsValue.toFixed(4)}`);
+        });
+        try { clsObs.observe({ type: 'layout-shift', buffered: true }); } catch(e) {}
+
+        // Observe LCP
+        const lcpObs = new PerformanceObserver(list => {
+            const entries = list.getEntries();
+            const last = entries[entries.length - 1];
+            el.textContent = el.textContent.replace(/\n  CLS:/, `\n  LCP: ${last.startTime.toFixed(1)}ms\n  CLS:`);
+        });
+        try { lcpObs.observe({ type: 'largest-contentful-paint', buffered: true }); } catch(e) {}
+    }
+}
+
+// ── 4.2 Resource & Network ──
+function demoFetch(url, status, durationMs) {
+    const start = performance.now();
+    state.actionCount++;
+    updateSessionDisplay();
+
+    setTimeout(() => {
+        const dur = (performance.now() - start).toFixed(1);
+        const method = url.includes('order') || url.includes('checkout') ? 'POST' : 'GET';
+        const size = Math.floor(Math.random() * 50 + 5);
+
+        log('log-resource',
+            `${method} ${url} → ${status} | ${dur}ms | ${size}KB` +
+            (status >= 400 ? ' ⚠ HTTP ERROR' : ''));
+
+        if (status >= 400) {
+            captureError('HttpError', `${method} ${url} returned ${status}`, 'http');
+        }
+    }, durationMs);
+}
+
+// ── 4.3 Session Tracking ──
+function updateSessionDisplay() {
+    document.getElementById('session-id').textContent = state.sessionId.slice(0, 8) + '...';
+    document.getElementById('view-count').textContent = state.viewCount;
+    document.getElementById('action-count').textContent = state.actionCount;
+}
+
+function simulateNavigation() {
+    state.viewCount++;
+    state.lastActivity = Date.now();
+    const routes = ['/checkout', '/profile', '/orders', '/settings', '/products/42'];
+    const route = routes[Math.floor(Math.random() * routes.length)];
+
+    log('log-session', `View: route_change → ${route} | view #${state.viewCount}`);
+    updateSessionDisplay();
+}
+
+// ── 4.4 Action Capture ──
+document.addEventListener('click', function(e) {
+    const target = e.target;
+    if (target.tagName === 'BUTTON' || target.tagName === 'INPUT') {
+        state.actionCount++;
+        state.lastActivity = Date.now();
+        updateSessionDisplay();
+
+        const name = target.dataset.actionName || target.textContent.trim().slice(0, 30);
+        const selector = target.tagName.toLowerCase() +
+            (target.id ? `#${target.id}` : '') +
+            (target.className ? `.${target.className.split(' ')[0]}` : '');
+
+        // Log to action panel (only for tracked action cards)
+        const card = target.closest('.card');
+        if (card && card.querySelector('#log-actions')) {
+            log('log-actions', `CLICK "${name}" | ${selector} | flags: ${JSON.stringify(state.activeFlags)}`);
+        }
+
+        // Autocapture — log everything regardless
+        log('log-autocapture', `AUTO ${target.tagName} "${name}" | ${selector}`);
+    }
+    if (target.tagName === 'SELECT' || target.tagName === 'OPTION') {
+        log('log-autocapture', `AUTO SELECT changed to "${target.value || target.textContent}"`);
+    }
+});
+
+document.addEventListener('change', function(e) {
+    const target = e.target;
+    if (target.type === 'checkbox' && !target.id.startsWith('flag-')) {
+        log('log-autocapture', `AUTO CHECKBOX "${target.nextElementSibling?.textContent || target.id}" → ${target.checked}`);
+    }
+    if (target.tagName === 'SELECT') {
+        log('log-autocapture', `AUTO SELECT → "${target.value}"`);
+    }
+});
+
+// ── 4.5 Error Tracking ──
+function captureError(type, message, category) {
+    const fingerprint = btoa(type + message).slice(0, 12);
+    const group = state.errorGroups.get(fingerprint);
+    const count = group ? group.count + 1 : 1;
+    state.errorGroups.set(fingerprint, { type, message, count, lastSeen: new Date().toISOString() });
+
+    const label = category === 'http' ? 'HTTP_ERROR' :
+                  category === 'promise' ? 'PROMISE_REJECTION' :
+                  category === 'custom' ? 'CUSTOM' : 'JS_EXCEPTION';
+
+    log('log-errors',
+        `[${label}] ${type}: ${message}\n` +
+        `  fingerprint: ${fingerprint} | occurrences: ${count} | version: ${APP_VERSION}\n` +
+        `  flags: ${JSON.stringify(state.activeFlags)}`);
+}
+
+function triggerJSError() {
+    try {
+        const obj = null;
+        obj.property.deep;
+    } catch (e) {
+        captureError(e.constructor.name, e.message, 'js');
+    }
+}
+
+function triggerPromiseError() {
+    Promise.reject(new Error('Payment gateway timeout')).catch(e => {
+        captureError('UnhandledRejection', e.message, 'promise');
+    });
+}
+
+function triggerCustomError() {
+    captureError('BusinessError', 'Inventory check failed: SKU-4821 out of stock', 'custom');
+}
+
+// ── 4.6 Distributed Tracing ──
+function demoTrace() {
+    const traceId = generateTraceId();
+    const spanId = generateSpanId();
+    const parentSpanId = generateSpanId();
+    const traceparent = `00-${traceId}-${spanId}-01`;
+
+    log('log-trace',
+        `Outgoing POST /api/checkout\n` +
+        `  traceparent: ${traceparent}\n` +
+        `  x-request-id: ${spanId}\n` +
+        `  → Backend creates child spans under traceId: ${traceId}\n` +
+        `  → checkout-service → payment-service → db:orders\n` +
+        `  RUM action linked to full backend trace`);
+
+    state.actionCount++;
+    updateSessionDisplay();
+}
+
+// ── 4.7 Version & Release ──
+function showVersionInfo() {
+    const versions = [
+        { ver: '2.4.0', crashFree: '97.2%', errors: 142, status: 'red' },
+        { ver: '2.4.1', crashFree: '99.5%', errors: 8, status: 'green' },
+    ];
+
+    let out = `Current: v${APP_VERSION}\n\nRelease comparison:\n`;
+    for (const v of versions) {
+        out += `  v${v.ver}: crash-free ${v.crashFree} | errors: ${v.errors} `;
+        out += v.status === 'green' ? '✓' : '⚠ regression';
+        out += '\n';
+    }
+    out += `\nAll telemetry tagged: app.version=${APP_VERSION}`;
+    document.getElementById('log-version').textContent = out;
+}
+
+// ── 4.8 Privacy ──
+function demoPiiMasking() {
+    const email = document.getElementById('pii-email').value;
+    const card = document.getElementById('pii-card').value;
+
+    const masked = {
+        email: email.replace(/(.{2}).*(@.*)/, '$1***$2'),
+        card: '****-****-****-' + card.slice(-4)
+    };
+
+    log('log-privacy',
+        `Original:  email=${email} card=${card}\n` +
+        `Masked:    email=${masked.email} card=${masked.card}\n` +
+        `→ beforeSend() scrubbed PII before transmission`);
+}
+
+// ── 4.11 Frustration Detection ──
+(function() {
+    const btn = document.getElementById('dead-btn');
+    let clicks = [];
+
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const now = Date.now();
+        clicks.push(now);
+
+        // Keep only clicks within last 2 seconds
+        clicks = clicks.filter(t => now - t < 2000);
+
+        // Dead click: no DOM change, no network
+        log('log-frustration', `DEAD_CLICK on "${btn.textContent}" — no effect produced`);
+
+        // Rage click: 3+ clicks in < 1 second
+        const recentClicks = clicks.filter(t => now - t < 1000);
+        if (recentClicks.length >= 3) {
+            state.frustrationScore = Math.min(100, state.frustrationScore + 25);
+            log('log-frustration',
+                `⚠ RAGE_CLICK detected! ${recentClicks.length} clicks in <1s on unresponsive element`);
+            clicks = [];
+        }
+
+        state.frustrationScore = Math.min(100, state.frustrationScore + 5);
+        document.getElementById('frustration-score').textContent = state.frustrationScore;
+    });
+})();
+
+// ── 4.13 Feature Flags ──
+function evaluateFlag(checkbox, flagName) {
+    const variant = checkbox.checked ? 'enabled' : 'control';
+    state.activeFlags[flagName] = variant;
+
+    if (!checkbox.checked) delete state.activeFlags[flagName];
+
+    log('log-flags',
+        `FLAG "${flagName}" → ${variant}\n` +
+        `  All subsequent events tagged: flags=${JSON.stringify(state.activeFlags)}`);
+}
+
+// ── Conversion Funnel ──
+function renderFunnel() {
+    const container = document.getElementById('funnel-viz');
+    const maxWidth = 100;
+    const dropoff = [100, 72, 55, 38, 30, 28];
+
+    container.innerHTML = state.funnelSteps.map((step, i) => {
+        const pct = dropoff[i];
+        const active = i <= state.funnelStep;
+        const color = active ? '#4285f4' : '#e0e0e0';
+        return `<div style="display:flex;align-items:center;gap:8px;margin:2px 0;">
+            <div style="width:100px;font-size:11px;text-align:right;color:${active ? '#333' : '#aaa'}">${step}</div>
+            <div class="funnel-bar" style="width:${pct * 2.5}px;background:${color}"></div>
+            <span style="font-size:11px;color:#888">${pct}%</span>
+        </div>`;
+    }).join('');
+}
+
+function advanceFunnel() {
+    if (state.funnelStep < state.funnelSteps.length - 1) {
+        state.funnelStep++;
+        const step = state.funnelSteps[state.funnelStep];
+        log('log-funnel', `Funnel: user reached "${step}" (step ${state.funnelStep + 1}/${state.funnelSteps.length})`);
+
+        if (state.funnelStep === 4) {
+            log('log-funnel', `  → A/B: variant=${state.activeFlags['new-checkout-v2'] || 'control'}`);
+        }
+        renderFunnel();
+    } else {
+        log('log-funnel', `Funnel: CONVERSION COMPLETE ✓`);
+    }
+}
+
+function resetFunnel() {
+    state.funnelStep = 0;
+    log('log-funnel', 'Funnel: reset to Landing');
+    renderFunnel();
+}
+
+// ── Idle timer ──
+setInterval(() => {
+    const idle = Math.floor((Date.now() - state.lastActivity) / 1000);
+    document.getElementById('idle-time').textContent = idle + 's';
+    if (idle > 30) {
+        document.getElementById('session-status').textContent = 'IDLE';
+        document.getElementById('session-status').className = 'badge yellow';
+    } else {
+        document.getElementById('session-status').textContent = 'ACTIVE';
+        document.getElementById('session-status').className = 'badge green';
+    }
+}, 1000);
+
+// ── Init ──
+window.addEventListener('load', () => {
+    document.getElementById('session-start').textContent = new Date().toLocaleTimeString();
+    updateSessionDisplay();
+    measurePerformance();
+    showVersionInfo();
+    renderFunnel();
+    log('log-session', `Session started: ${state.sessionId}\n  timeout: 15min | max: 4hr | version: ${APP_VERSION}`);
+});
+</script>
+</body>
+</html>

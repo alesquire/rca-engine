@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<!-- saved from url=(0085)https://demo.coroot.com/p/tbuzvelk/anomalies/tbuzvelk:default:DatabaseCluster:db-main -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="https://demo.coroot.com/static/favicon.ico"><title>Coroot</title><link rel="stylesheet" href="../Coroot%20LLM%20ecample_files/roboto.css"><link rel="stylesheet" href="../Coroot%20LLM%20ecample_files/mdi.css"><script>window.coroot = {
+            base_path: '/',
+            version: '1.18.1',
+            instance_uuid: '850a294a-49ed-4825-8833-0437283f2995',
+            check_for_updates: false,
+            edition: 'Enterprise',
+            cloud_url: 'https://cloud.coroot.com',
+        };</script><script defer="defer" src="../Coroot%20LLM%20ecample_files/chunk-vendors.a21e19d4.js.Без%20названия"></script><script defer="defer" src="../Coroot%20LLM%20ecample_files/app.d36a4879.js.Без%20названия"></script><link href="../Coroot%20LLM%20ecample_files/chunk-vendors.420d2ba8.css" rel="stylesheet"><link href="../Coroot%20LLM%20ecample_files/app.b3cc4946.css" rel="stylesheet"><style type="text/css" id="vuetify-theme-stylesheet">.v-application a { color: #1976d2; }
+.v-application .primary {
+  background-color: #1976d2 !important;
+  border-color: #1976d2 !important;
+}
+.v-application .primary--text {
+  color: #1976d2 !important;
+  caret-color: #1976d2 !important;
+}
+.v-application .primary.lighten-5 {
+  background-color: #c7fdff !important;
+  border-color: #c7fdff !important;
+}
+.v-application .primary--text.text--lighten-5 {
+  color: #c7fdff !important;
+  caret-color: #c7fdff !important;
+}
+.v-application .primary.lighten-4 {
+  background-color: #a8e0ff !important;
+  border-color: #a8e0ff !important;
+}
+.v-application .primary--text.text--lighten-4 {
+  color: #a8e0ff !important;
+  caret-color: #a8e0ff !important;
+}
+.v-application .primary.lighten-3 {
+  background-color: #8ac5ff !important;
+  border-color: #8ac5ff !important;
+}
+.v-application .primary--text.text--lighten-3 {
+  color: #8ac5ff !important;
+  caret-color: #8ac5ff !important;
+}
+.v-application .primary.lighten-2 {
+  background-color: #6aaaff !important;
+  border-color: #6aaaff !important;
+}
+.v-application .primary--text.text--lighten-2 {
+  color: #6aaaff !important;
+  caret-color: #6aaaff !important;
+}
+.v-application .primary.lighten-1 {
+  background-color: #488fef !important;
+  border-color: #488fef !important;
+}
+.v-application .primary--text.text--lighten-1 {
+  color: #488fef !important;
+  caret-color: #488fef !important;
+}
+.v-application .primary.darken-1 {
+  background-color: #005eb6 !important;
+  border-color: #005eb6 !important;
+}
+.v-application .primary--text.text--darken-1 {
+  color: #005eb6 !important;
+  caret-color: #005eb6 !important;
+}
+.v-application .primary.darken-2 {
+  background-color: #00479b !important;
+  border-color: #00479b !important;
+}
+.v-application .primary--text.text--darken-2 {
+  color: #00479b !important;
+  caret-color: #00479b !important;
+}
+.v-application .primary.darken-3 {
+  background-color: #003180 !important;
+  border-color: #003180 !important;
+}
+.v-application .primary--text.text--darken-3 {
+  color: #003180 !important;
+  caret-color: #003180 !important;
+}
+.v-application .primary.darken-4 {
+  background-color: #001e67 !important;
+  border-color: #001e67 !important;
+}
+.v-application .primary--text.text--darken-4 {
+  color: #001e67 !important;
+  caret-color: #001e67 !important;
+}
+.v-application .secondary {
+  background-color: #42a5f5 !important;
+  border-color: #42a5f5 !important;
+}
+.v-application .secondary--text {
+  color: #42a5f5 !important;
+  caret-color: #42a5f5 !important;
+}
+.v-application .secondary.lighten-5 {
+  background-color: #e4ffff !important;
+  border-color: #e4ffff !important;
+}
+.v-application .secondary--text.text--lighten-5 {
+  color: #e4ffff !important;
+  caret-color: #e4ffff !important;
+}
+.v-application .secondary.lighten-4 {
+  background-color: #c5ffff !important;
+  border-color: #c5ffff !important;
+}
+.v-application .secondary--text.text--lighten-4 {
+  color: #c5ffff !important;
+  caret-color: #c5ffff !important;
+}
+.v-application .secondary.lighten-3 {
+  background-color: #a6f8ff !important;
+  border-color: #a6f8ff !important;
+}
+.v-application .secondary--text.text--lighten-3 {
+  color: #a6f8ff !important;
+  caret-color: #a6f8ff !important;
+}
+.v-application .secondary.lighten-2 {
+  background-color: #87dcff !important;
+  border-color: #87dcff !important;
+}
+.v-application .secondary--text.text--lighten-2 {
+  color: #87dcff !important;
+  caret-color: #87dcff !important;
+}
+.v-application .secondary.lighten-1 {
+  background-color: #66c0ff !important;
+  border-color: #66c0ff !important;
+}
+.v-application .secondary--text.text--lighten-1 {
+  color: #66c0ff !important;
+  caret-color: #66c0ff !important;
+}
+.v-application .secondary.darken-1 {
+  background-color: #018bd8 !important;
+  border-color: #018bd8 !important;
+}
+.v-application .secondary--text.text--darken-1 {
+  color: #018bd8 !important;
+  caret-color: #018bd8 !important;
+}
+.v-application .secondary.darken-2 {
+  background-color: #0072bc !important;
+  border-color: #0072bc !important;
+}
+.v-application .secondary--text.text--darken-2 {
+  color: #0072bc !important;
+  caret-color: #0072bc !important;
+}
+.v-application .secondary.darken-3 {
+  background-color: #0059a1 !important;
+  border-color: #0059a1 !important;
+}
+.v-application .secondary--text.text--darken-3 {
+  color: #0059a1 !important;
+  caret-color: #0059a1 !important;
+}
+.v-application .secondary.darken-4 {
+  background-color: #004286 !important;
+  border-color: #004286 !important;
+}
+.v-application .secondary--text.text--darken-4 {
+  color: #004286 !important;
+  caret-color: #004286 !important;
+}
+.v-application .accent {
+  background-color: #82b1ff !important;
+  border-color: #82b1ff !important;
+}
+.v-application .accent--text {
+  color: #82b1ff !important;
+  caret-color: #82b1ff !important;
+}
+.v-application .accent.lighten-5 {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+.v-application .accent--text.text--lighten-5 {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+.v-application .accent.lighten-4 {
+  background-color: #f8ffff !important;
+  border-color: #f8ffff !important;
+}
+.v-application .accent--text.text--lighten-4 {
+  color: #f8ffff !important;
+  caret-color: #f8ffff !important;
+}
+.v-application .accent.lighten-3 {
+  background-color: #daffff !important;
+  border-color: #daffff !important;
+}
+.v-application .accent--text.text--lighten-3 {
+  color: #daffff !important;
+  caret-color: #daffff !important;
+}
+.v-application .accent.lighten-2 {
+  background-color: #bce8ff !important;
+  border-color: #bce8ff !important;
+}
+.v-application .accent--text.text--lighten-2 {
+  color: #bce8ff !important;
+  caret-color: #bce8ff !important;
+}
+.v-application .accent.lighten-1 {
+  background-color: #9fccff !important;
+  border-color: #9fccff !important;
+}
+.v-application .accent--text.text--lighten-1 {
+  color: #9fccff !important;
+  caret-color: #9fccff !important;
+}
+.v-application .accent.darken-1 {
+  background-color: #6596e2 !important;
+  border-color: #6596e2 !important;
+}
+.v-application .accent--text.text--darken-1 {
+  color: #6596e2 !important;
+  caret-color: #6596e2 !important;
+}
+.v-application .accent.darken-2 {
+  background-color: #467dc6 !important;
+  border-color: #467dc6 !important;
+}
+.v-application .accent--text.text--darken-2 {
+  color: #467dc6 !important;
+  caret-color: #467dc6 !important;
+}
+.v-application .accent.darken-3 {
+  background-color: #2364aa !important;
+  border-color: #2364aa !important;
+}
+.v-application .accent--text.text--darken-3 {
+  color: #2364aa !important;
+  caret-color: #2364aa !important;
+}
+.v-application .accent.darken-4 {
+  background-color: #004c90 !important;
+  border-color: #004c90 !important;
+}
+.v-application .accent--text.text--darken-4 {
+  color: #004c90 !important;
+  caret-color: #004c90 !important;
+}
+.v-application .error {
+  background-color: #ff5252 !important;
+  border-color: #ff5252 !important;
+}
+.v-application .error--text {
+  color: #ff5252 !important;
+  caret-color: #ff5252 !important;
+}
+.v-application .error.lighten-5 {
+  background-color: #ffe4d5 !important;
+  border-color: #ffe4d5 !important;
+}
+.v-application .error--text.text--lighten-5 {
+  color: #ffe4d5 !important;
+  caret-color: #ffe4d5 !important;
+}
+.v-application .error.lighten-4 {
+  background-color: #ffc6b9 !important;
+  border-color: #ffc6b9 !important;
+}
+.v-application .error--text.text--lighten-4 {
+  color: #ffc6b9 !important;
+  caret-color: #ffc6b9 !important;
+}
+.v-application .error.lighten-3 {
+  background-color: #ffa99e !important;
+  border-color: #ffa99e !important;
+}
+.v-application .error--text.text--lighten-3 {
+  color: #ffa99e !important;
+  caret-color: #ffa99e !important;
+}
+.v-application .error.lighten-2 {
+  background-color: #ff8c84 !important;
+  border-color: #ff8c84 !important;
+}
+.v-application .error--text.text--lighten-2 {
+  color: #ff8c84 !important;
+  caret-color: #ff8c84 !important;
+}
+.v-application .error.lighten-1 {
+  background-color: #ff6f6a !important;
+  border-color: #ff6f6a !important;
+}
+.v-application .error--text.text--lighten-1 {
+  color: #ff6f6a !important;
+  caret-color: #ff6f6a !important;
+}
+.v-application .error.darken-1 {
+  background-color: #df323b !important;
+  border-color: #df323b !important;
+}
+.v-application .error--text.text--darken-1 {
+  color: #df323b !important;
+  caret-color: #df323b !important;
+}
+.v-application .error.darken-2 {
+  background-color: #bf0025 !important;
+  border-color: #bf0025 !important;
+}
+.v-application .error--text.text--darken-2 {
+  color: #bf0025 !important;
+  caret-color: #bf0025 !important;
+}
+.v-application .error.darken-3 {
+  background-color: #9f0010 !important;
+  border-color: #9f0010 !important;
+}
+.v-application .error--text.text--darken-3 {
+  color: #9f0010 !important;
+  caret-color: #9f0010 !important;
+}
+.v-application .error.darken-4 {
+  background-color: #800000 !important;
+  border-color: #800000 !important;
+}
+.v-application .error--text.text--darken-4 {
+  color: #800000 !important;
+  caret-color: #800000 !important;
+}
+.v-application .info {
+  background-color: #2196f3 !important;
+  border-color: #2196f3 !important;
+}
+.v-application .info--text {
+  color: #2196f3 !important;
+  caret-color: #2196f3 !important;
+}
+.v-application .info.lighten-5 {
+  background-color: #d4ffff !important;
+  border-color: #d4ffff !important;
+}
+.v-application .info--text.text--lighten-5 {
+  color: #d4ffff !important;
+  caret-color: #d4ffff !important;
+}
+.v-application .info.lighten-4 {
+  background-color: #b5ffff !important;
+  border-color: #b5ffff !important;
+}
+.v-application .info--text.text--lighten-4 {
+  color: #b5ffff !important;
+  caret-color: #b5ffff !important;
+}
+.v-application .info.lighten-3 {
+  background-color: #95e8ff !important;
+  border-color: #95e8ff !important;
+}
+.v-application .info--text.text--lighten-3 {
+  color: #95e8ff !important;
+  caret-color: #95e8ff !important;
+}
+.v-application .info.lighten-2 {
+  background-color: #75ccff !important;
+  border-color: #75ccff !important;
+}
+.v-application .info--text.text--lighten-2 {
+  color: #75ccff !important;
+  caret-color: #75ccff !important;
+}
+.v-application .info.lighten-1 {
+  background-color: #51b0ff !important;
+  border-color: #51b0ff !important;
+}
+.v-application .info--text.text--lighten-1 {
+  color: #51b0ff !important;
+  caret-color: #51b0ff !important;
+}
+.v-application .info.darken-1 {
+  background-color: #007cd6 !important;
+  border-color: #007cd6 !important;
+}
+.v-application .info--text.text--darken-1 {
+  color: #007cd6 !important;
+  caret-color: #007cd6 !important;
+}
+.v-application .info.darken-2 {
+  background-color: #0064ba !important;
+  border-color: #0064ba !important;
+}
+.v-application .info--text.text--darken-2 {
+  color: #0064ba !important;
+  caret-color: #0064ba !important;
+}
+.v-application .info.darken-3 {
+  background-color: #004d9f !important;
+  border-color: #004d9f !important;
+}
+.v-application .info--text.text--darken-3 {
+  color: #004d9f !important;
+  caret-color: #004d9f !important;
+}
+.v-application .info.darken-4 {
+  background-color: #003784 !important;
+  border-color: #003784 !important;
+}
+.v-application .info--text.text--darken-4 {
+  color: #003784 !important;
+  caret-color: #003784 !important;
+}
+.v-application .success {
+  background-color: #4caf50 !important;
+  border-color: #4caf50 !important;
+}
+.v-application .success--text {
+  color: #4caf50 !important;
+  caret-color: #4caf50 !important;
+}
+.v-application .success.lighten-5 {
+  background-color: #dcffd6 !important;
+  border-color: #dcffd6 !important;
+}
+.v-application .success--text.text--lighten-5 {
+  color: #dcffd6 !important;
+  caret-color: #dcffd6 !important;
+}
+.v-application .success.lighten-4 {
+  background-color: #beffba !important;
+  border-color: #beffba !important;
+}
+.v-application .success--text.text--lighten-4 {
+  color: #beffba !important;
+  caret-color: #beffba !important;
+}
+.v-application .success.lighten-3 {
+  background-color: #a2ff9e !important;
+  border-color: #a2ff9e !important;
+}
+.v-application .success--text.text--lighten-3 {
+  color: #a2ff9e !important;
+  caret-color: #a2ff9e !important;
+}
+.v-application .success.lighten-2 {
+  background-color: #85e783 !important;
+  border-color: #85e783 !important;
+}
+.v-application .success--text.text--lighten-2 {
+  color: #85e783 !important;
+  caret-color: #85e783 !important;
+}
+.v-application .success.lighten-1 {
+  background-color: #69cb69 !important;
+  border-color: #69cb69 !important;
+}
+.v-application .success--text.text--lighten-1 {
+  color: #69cb69 !important;
+  caret-color: #69cb69 !important;
+}
+.v-application .success.darken-1 {
+  background-color: #2d9437 !important;
+  border-color: #2d9437 !important;
+}
+.v-application .success--text.text--darken-1 {
+  color: #2d9437 !important;
+  caret-color: #2d9437 !important;
+}
+.v-application .success.darken-2 {
+  background-color: #00791e !important;
+  border-color: #00791e !important;
+}
+.v-application .success--text.text--darken-2 {
+  color: #00791e !important;
+  caret-color: #00791e !important;
+}
+.v-application .success.darken-3 {
+  background-color: #006000 !important;
+  border-color: #006000 !important;
+}
+.v-application .success--text.text--darken-3 {
+  color: #006000 !important;
+  caret-color: #006000 !important;
+}
+.v-application .success.darken-4 {
+  background-color: #004700 !important;
+  border-color: #004700 !important;
+}
+.v-application .success--text.text--darken-4 {
+  color: #004700 !important;
+  caret-color: #004700 !important;
+}
+.v-application .warning {
+  background-color: #fb8c00 !important;
+  border-color: #fb8c00 !important;
+}
+.v-application .warning--text {
+  color: #fb8c00 !important;
+  caret-color: #fb8c00 !important;
+}
+.v-application .warning.lighten-5 {
+  background-color: #ffff9e !important;
+  border-color: #ffff9e !important;
+}
+.v-application .warning--text.text--lighten-5 {
+  color: #ffff9e !important;
+  caret-color: #ffff9e !important;
+}
+.v-application .warning.lighten-4 {
+  background-color: #fffb82 !important;
+  border-color: #fffb82 !important;
+}
+.v-application .warning--text.text--lighten-4 {
+  color: #fffb82 !important;
+  caret-color: #fffb82 !important;
+}
+.v-application .warning.lighten-3 {
+  background-color: #ffdf67 !important;
+  border-color: #ffdf67 !important;
+}
+.v-application .warning--text.text--lighten-3 {
+  color: #ffdf67 !important;
+  caret-color: #ffdf67 !important;
+}
+.v-application .warning.lighten-2 {
+  background-color: #ffc24b !important;
+  border-color: #ffc24b !important;
+}
+.v-application .warning--text.text--lighten-2 {
+  color: #ffc24b !important;
+  caret-color: #ffc24b !important;
+}
+.v-application .warning.lighten-1 {
+  background-color: #ffa72d !important;
+  border-color: #ffa72d !important;
+}
+.v-application .warning--text.text--lighten-1 {
+  color: #ffa72d !important;
+  caret-color: #ffa72d !important;
+}
+.v-application .warning.darken-1 {
+  background-color: #db7200 !important;
+  border-color: #db7200 !important;
+}
+.v-application .warning--text.text--darken-1 {
+  color: #db7200 !important;
+  caret-color: #db7200 !important;
+}
+.v-application .warning.darken-2 {
+  background-color: #bb5900 !important;
+  border-color: #bb5900 !important;
+}
+.v-application .warning--text.text--darken-2 {
+  color: #bb5900 !important;
+  caret-color: #bb5900 !important;
+}
+.v-application .warning.darken-3 {
+  background-color: #9d4000 !important;
+  border-color: #9d4000 !important;
+}
+.v-application .warning--text.text--darken-3 {
+  color: #9d4000 !important;
+  caret-color: #9d4000 !important;
+}
+.v-application .warning.darken-4 {
+  background-color: #802700 !important;
+  border-color: #802700 !important;
+}
+.v-application .warning--text.text--darken-4 {
+  color: #802700 !important;
+  caret-color: #802700 !important;
+}</style></head><body><noscript><strong>We're sorry but Coroot doesn't work properly without JavaScript enabled. Please enable it to continue.</strong></noscript><div data-v-79f1e126="" data-app="true" class="v-application v-application--is-ltr theme--light" id="app"><div class="v-overlay theme--dark" style="z-index: 201;"><div class="v-overlay__scrim" style="opacity: 0; background-color: rgb(33, 33, 33); border-color: rgb(33, 33, 33);"></div></div><div class="v-application--wrap"><div data-v-79f1e126="" class="v-system-bar d-block px-0 theme--light" style="height: 0px;"><!----><div data-v-92466308="" data-v-79f1e126=""><!----><div data-v-92466308="" class="v-dialog__container"><!----></div></div></div><nav data-v-79f1e126="" class="v-navigation-drawer v-navigation-drawer--fixed v-navigation-drawer--open theme--dark" data-booted="true" style="height: 100vh; top: 0px; max-height: calc(100% + 0px); transform: translateX(0%); width: 188px;"><div class="v-navigation-drawer__prepend"><div data-v-79f1e126="" class="mx-2 my-3"><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk" class="router-link-active"><img data-v-79f1e126="" src="../Coroot%20LLM%20ecample_files/logo-ee.svg" height="38" alt=":~#" class="logo"></a></div><div data-v-79f1e126="" class="v-list pa-0 v-sheet theme--dark v-list--dense"><div data-v-79f1e126="" tabindex="0" class="v-list-item v-list-item--link theme--dark"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-magnify theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content text-no-wrap">Go to...</div><div data-v-79f1e126="" class="v-list-item__action my-0">ctrl+k</div></div><hr data-v-79f1e126="" role="separator" aria-orientation="horizontal" class="ma-3 v-divider theme--dark" style="border-color: var(--border-dark);"></div></div><div class="v-navigation-drawer__content"><div data-v-79f1e126="" class="v-list ma-0 pa-0 v-sheet theme--dark v-list--dense"><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/applications" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-apps theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Applications</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/incidents" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-alert-outline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Incidents</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/alerts" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-bell-outline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content"><span data-v-79f1e126="" class="d-flex align-center"> Alerts <span data-v-79f1e126="" class="alert-pill ml-2"><!----><span data-v-79f1e126="" class="warning">11</span></span></span></div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/map" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-map-outline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Service Map</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/traces" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-chart-timeline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Traces</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/logs" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-text-search theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Logs</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/nodes" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-server theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Nodes</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/kubernetes" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-ship-wheel theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Kubernetes</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/costs" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-currency-usd theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Costs</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/anomalies" class="v-list-item--active v-list-item v-list-item--link theme--dark v-list-item--active" tabindex="0" aria-current="page"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-waveform theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Anomalies</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/risks" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-weather-lightning theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Risks</div></a><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/dashboards" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-view-dashboard-outline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Dashboards</div></a></div></div><div class="v-navigation-drawer__append"><div data-v-79f1e126="" class="v-list ma-0 pa-0 v-sheet theme--dark v-list--dense"><hr data-v-79f1e126="" role="separator" aria-orientation="horizontal" class="ma-3 v-divider theme--dark" style="border-color: var(--border-dark);"><div data-v-79f1e126="" class="v-menu"></div><div data-v-79f1e126="" tabindex="0" class="v-list-item v-list-item--link theme--dark"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-hexagon-multiple theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content pa-0"><div data-v-79f1e126="" class="v-list-item__subtitle mb-0">Project</div><div data-v-79f1e126="" class="v-list-item__title" style="line-height: inherit;">default</div></div></div><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk/settings" class="v-list-item v-list-item--link theme--dark" tabindex="0"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-cog theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content"> Settings </div></a><div data-v-79f1e126="" class="v-menu"></div><div data-v-79f1e126="" tabindex="0" class="v-list-item v-list-item--link theme--dark"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-account theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content"><div data-v-79f1e126="" class="v-list-item__title">Anonymous</div></div></div><div data-v-79f1e126="" class="v-menu"><!----></div><div data-v-79f1e126="" tabindex="0" class="v-list-item v-list-item--link theme--dark"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-help-circle-outline theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content">Help</div></div><div data-v-79f1e126="" tabindex="0" class="v-list-item v-list-item--link theme--dark"><div data-v-79f1e126="" class="v-list-item__icon mr-3"><i data-v-79f1e126="" aria-hidden="true" class="v-icon notranslate mdi mdi-chevron-left theme--dark"></i></div><div data-v-79f1e126="" class="v-list-item__content"> Collapse </div></div></div></div><div class="v-navigation-drawer__border"></div></nav><main data-v-79f1e126="" class="v-main" data-booted="true" style="padding: 64px 0px 0px 188px;"><div class="v-main__wrap"><div data-v-79f1e126="" class="container py-5 px-5 container--fluid"><!----><div data-v-d11ceed8="" data-v-79f1e126="" projectid="tbuzvelk"><!----><!----><!----><!----><!----><!----><!----><!----><!----><div data-v-6377ac07="" data-v-1a48d62c="" data-v-d11ceed8=""><header data-v-6377ac07="" class="v-sheet theme--light v-toolbar v-toolbar--flat v-app-bar v-app-bar--fixed" data-booted="true" style="height: 64px; margin-top: 0px; transform: translateY(0px); left: 188px; right: 0px;"><div class="v-toolbar__content" style="height: 64px;"><div data-v-6377ac07="" class="container py-0 px-0 fill-height flex-nowrap container--fluid"><div data-v-6377ac07="" class="text-h5 nowrap"><div data-v-6377ac07="" class="d-flex flex-nowrap gap-2"><a data-v-6377ac07="" href="https://demo.coroot.com/p/tbuzvelk/anomalies" class="router-link-active">Anomalies</a><i data-v-6377ac07="" aria-hidden="true" class="v-icon notranslate mdi mdi-chevron-right theme--light"></i><div data-v-6377ac07="" class="text-h6 font-weight-regular nowrap">db-main</div></div></div><div data-v-6377ac07="" class="spacer"></div><div data-v-6377ac07="" class="ml-3"><button data-v-61f863b2="" type="button" class="px-2 v-btn v-btn--outlined v-btn--plain theme--light v-size--default" style="height: 40px;"><span class="v-btn__content"><i data-v-61f863b2="" aria-hidden="true" class="v-icon notranslate mdi mdi-clock-outline theme--light"></i><span data-v-61f863b2="" class="ml-2">last hour</span><i data-v-61f863b2="" aria-hidden="true" class="v-icon notranslate ml-2 mdi mdi-chevron-down theme--light" style="font-size: 16px;"></i></span></button><div data-v-61f863b2="" data-v-6377ac07="" class="v-menu"><!----></div></div></div></div></header><!----><div data-v-1a48d62c="" data-v-6377ac07=""><div data-v-1a48d62c="" data-v-6377ac07="" class="text-h6"> Service Level Indicators of <a data-v-1a48d62c="" href="https://demo.coroot.com/p/tbuzvelk/applications/tbuzvelk:default:DatabaseCluster:db-main" class="name" data-v-6377ac07=""> db-main </a></div><div data-v-1a48d62c="" data-v-6377ac07="" class="grey--text mb-2 mt-1"><i data-v-1a48d62c="" aria-hidden="true" class="v-icon notranslate mdi mdi-lightbulb-on-outline theme--light" data-v-6377ac07="" style="font-size: 18px; vertical-align: baseline;"></i> Select a chart area to identify the root cause of an anomaly </div><div data-v-1a48d62c="" data-v-6377ac07="" class="row"><div data-v-1a48d62c="" data-v-6377ac07="" class="col-md-6 col-12"><div data-v-a694c536="" data-v-1a48d62c="" class="chart d-flex flex-column my-5 chart" data-v-6377ac07=""><div data-v-a694c536="" class="title"><span data-v-a694c536=""><i>db-main</i> latency, seconds</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 832px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 752px; height: 100px;"></div><canvas width="832" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 752px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" value="232" style="transform: translate(741px, 19px); display: none;"><div data-v-82e75f56="" class="time">Feb 25, 22:42:05</div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">p25:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.00</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">p50:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.00</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">p75:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.00</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(192, 202, 51);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">p95:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.01</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(84, 110, 122);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">p99:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.06</span></div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 752px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="p25" class="label">p25</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" title="p50" class="label">p50</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" title="p75" class="label">p75</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(192, 202, 51);"></span><span data-v-a694c536="" title="p95" class="label">p95</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(84, 110, 122);"></span><span data-v-a694c536="" title="p99" class="label">p99</span></div></div></div></div><div data-v-1a48d62c="" data-v-6377ac07="" class="col-md-6 col-12"><div data-v-a694c536="" data-v-1a48d62c="" class="chart d-flex flex-column my-5 chart" data-v-6377ac07=""><div data-v-a694c536="" class="title"><span data-v-a694c536=""><i>db-main</i> errors, per second</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 832px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 752px; height: 100px;"></div><canvas width="832" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 752px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" value="116" style="transform: translate(377.5px, 4px); display: none;"><div data-v-82e75f56="" class="time">Feb 25, 22:13:05</div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(0, 0, 0);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">errors:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.00</span></div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 752px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 0, 0);"></span><span data-v-a694c536="" title="errors" class="label">errors</span></div></div></div></div></div><div data-v-1a48d62c="" data-v-6377ac07=""><div data-v-1a48d62c="" data-v-6377ac07="" class="mt-5 mb-3 text-h6" style=""><i data-v-1a48d62c="" aria-hidden="true" class="v-icon notranslate mdi mdi-fire theme--light red--text" data-v-6377ac07=""></i> Root Cause</div><div data-v-4764cfea="" data-v-1a48d62c="" class="markdown d-flex flex-wrap" data-v-6377ac07=""><!----><div data-v-4764cfea="" class="text"><p>The <code>analytics-updater</code> CronJob was scheduled on <code>node3</code> — the same node hosting <code>db-main-0</code>. The job consumed significant CPU (up to ~2.4 cores), which drove <code>node3</code> CPU usage to 100%. This caused heavy CPU scheduling delays (up to ~3.4 seconds/second) for the <code>db-main-0</code> Postgres container, resulting in latency spikes across all percentiles (p99 up to ~1.26s). Expensive queries like <code>SELECT brand … GROUP BY "brand"</code> and <code>SELECT * FROM "products" WHERE brand = ?</code> were particularly affected.</p>
+</div></div><div data-v-1a48d62c="" data-v-6377ac07=""><a data-v-1a48d62c="" data-v-6377ac07=""> Show less details <i data-v-1a48d62c="" aria-hidden="true" class="v-icon notranslate mdi mdi-chevron-up theme--light" data-v-6377ac07=""></i></a></div><div data-v-1a48d62c="" class="pa-5 mt-5 v-card v-sheet v-sheet--outlined theme--light" data-v-6377ac07=""><div data-v-fc82c352="" data-v-1a48d62c="" class="mb-5"><!----><div data-v-fc82c352="" class="applications"><div data-v-fc82c352="" class="level" style="z-index: 1; row-gap: 20px;"><div data-v-fc82c352="" style="text-align: center;"><div data-v-fc82c352="" class="app"><div data-v-fc82c352="" class="d-flex align-center"><div data-v-fc82c352="" class="flex-grow-1 name"><a data-v-fc82c352="" href="https://demo.coroot.com/p/tbuzvelk/applications/tbuzvelk:default:DatabaseCluster:db-main" class=""> db-main </a></div><img data-v-697283dc="" data-v-fc82c352="" src="../Coroot%20LLM%20ecample_files/postgres.svg" alt="postgres icon" title="postgres" onerror="this.style.opacity=&#39;0&#39;" height="16" width="16" class="ml-1"></div><div data-v-fc82c352="" class="mt-1 caption font-weight-medium">Issues:</div><div data-v-fc82c352="" class="issue">• <span data-v-fc82c352="">Latency</span></div><div data-v-fc82c352="" class="issue">• <span data-v-fc82c352="">CPU</span></div></div></div></div><svg data-v-fc82c352="" style="z-index: 0;"><defs data-v-fc82c352=""><marker data-v-fc82c352="" id="marker-unknown" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse" class="marker unknown"><path data-v-fc82c352="" d="M 0 3 L 10 5 L 0 7 z"></path></marker><marker data-v-fc82c352="" id="marker-ok" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse" class="marker ok"><path data-v-fc82c352="" d="M 0 3 L 10 5 L 0 7 z"></path></marker><marker data-v-fc82c352="" id="marker-warning" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse" class="marker warning"><path data-v-fc82c352="" d="M 0 3 L 10 5 L 0 7 z"></path></marker><marker data-v-fc82c352="" id="marker-critical" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse" class="marker critical"><path data-v-fc82c352="" d="M 0 3 L 10 5 L 0 7 z"></path></marker></defs></svg></div></div><div data-v-4764cfea="" data-v-1a48d62c="" class="markdown d-flex flex-wrap"><!----><div data-v-4764cfea="" class="text"><h2>Latency anomaly on <code>db-main</code></h2>
+<p>All latency percentiles for <code>db-main</code> showed anomalies during the incident window, while error rates remained at zero — this is purely a performance degradation issue.</p>
+<h2>CPU contention on <code>node3</code></h2>
+<p>The strongest correlation is between the <strong>CPU delay</strong> of <code>db-main</code> and the <strong>CPU usage of <code>node3</code></strong>, both reaching their peaks simultaneously. The node CPU hit <strong>100%</strong>, and the Postgres container experienced CPU delays of up to <strong>~3.4 seconds/second</strong>, meaning the process was waiting for CPU almost the entire time.</p>
+</div><div data-v-6248f39b="" data-v-4764cfea="" class="my-5" style="width: 50%;"><div data-v-a694c536="" data-v-6248f39b="" class="chart d-flex flex-column"><div data-v-a694c536="" class="title"><span data-v-a694c536="">CPU delay of <i>db-main</i>, seconds/second</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 823px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 743px; height: 100px;"></div><canvas width="823" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 743px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" value="229" style="transform: translate(620px, 0px); display: none;"><div data-v-82e75f56="" class="time">Feb 25, 22:41:20</div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">total:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.10</span></div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 743px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="total" class="label">total</span></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----></div><!----><!----><!----><div data-v-6248f39b="" data-v-4764cfea="" class="my-5" style="width: 50%;"><div data-v-a694c536="" data-v-6248f39b="" class="chart d-flex flex-column"><div data-v-a694c536="" class="title"><span data-v-a694c536="">Node CPU usage <i>node3</i>, %</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 823px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 743px; height: 100px;"></div><canvas width="823" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 743px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" value="24" style="transform: translate(81.5px, 79.6406px); display: none;"><div data-v-82e75f56="" class="time">Feb 25, 21:50:05</div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">node3:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">55.39</span></div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 743px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="node3" class="label">node3</span></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----></div><!----><!----><div data-v-4764cfea="" class="text"><h2>The <code>analytics-updater</code> CronJob is the culprit</h2>
+<p>Kubernetes events show that the CronJob <code>analytics-updater</code> (job <code>analytics-updater-29534050</code>) was <strong>scheduled on <code>node3</code></strong> and ran during the incident window. Its CPU usage strongly correlates with the node's overall CPU usage, peaking at ~2.4 cores.</p>
+</div><div data-v-6248f39b="" data-v-4764cfea="" class="my-5" style="width: 50%;"><div data-v-a694c536="" data-v-6248f39b="" class="chart d-flex flex-column"><div data-v-a694c536="" class="title"><span data-v-a694c536="">CPU consumers on <i>node3</i>, cores</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 823px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 743px; height: 100px;"></div><canvas width="823" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 743px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" style="display: none;"><div data-v-82e75f56="" class="time">undefined NaN, NaN:NaN:NaN</div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 743px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="analytics-updater" class="label">analytics-updater</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" title="db-main" class="label">db-main</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" title="kafka" class="label">kafka</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(192, 202, 51);"></span><span data-v-a694c536="" title="k3s-agent" class="label">k3s-agent</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(158, 158, 158);"></span><span data-v-a694c536="" title="other" class="label">other</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 0, 0);"></span><span data-v-a694c536="" title="total" class="label">total</span></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----></div><!----><!----><div data-v-4764cfea="" class="text"><p>The job started at the beginning of the anomaly window and completed roughly when latency returned to normal. It used the <code>debian:bullseye-slim</code> image and ran as a single pod on <code>node3</code>.</p>
+<h2>Impact on Postgres queries</h2>
+<p>Several Postgres queries saw their total execution time spike, most notably:</p>
+<ul>
+<li><code>SELECT brand … GROUP BY "brand"</code> — execution time jumped from ~0.28s/s to <strong>~8.6s/s</strong></li>
+<li><code>SELECT * FROM "products" WHERE brand = ?</code> — from ~0.04s/s to <strong>~1.4s/s</strong></li>
+</ul>
+</div><div data-v-6248f39b="" data-v-4764cfea="" class="my-5" style="width: 50%;"><div data-v-a694c536="" data-v-6248f39b="" class="chart d-flex flex-column"><div data-v-a694c536="" class="title"><span data-v-a694c536="">Postgres queries by total time <i>db-main-0</i>, seconds/second</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 823px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 743px; height: 100px;"></div><canvas width="823" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 743px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip"><div data-v-82e75f56="" class="time">undefined NaN, NaN:NaN:NaN</div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 743px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="coroot@postgres: select name, setting, unit, vartype from pg_settings where vartype in ( ? )" class="label">coroot@postgres: select name, setting, unit, vartype from pg_settings where vartype in ( ? )</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" title="demo@demo: select * from &quot;products&quot; where &quot;products&quot;.&quot;id&quot; = ?" class="label">demo@demo: select * from "products" where "products"."id" = ?</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" title="demo@demo: select * from &quot;products&quot; where brand = ?" class="label">demo@demo: select * from "products" where brand = ?</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(192, 202, 51);"></span><span data-v-a694c536="" title="demo@demo: select brand as name, count ( * ) as products from &quot;products&quot; group by &quot;brand&quot;" class="label">demo@demo: select brand as name, count ( * ) as products from "products" group by "brand"</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(158, 158, 158);"></span><span data-v-a694c536="" title="other" class="label">other</span></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----></div><!----><!----><div data-v-4764cfea="" class="text"><p>These queries are called by the <code>catalog</code> service, whose readiness probes also started failing during this period due to the elevated latency.</p>
+</div><div data-v-6248f39b="" data-v-4764cfea="" class="my-5" style="width: 50%;"><div data-v-a694c536="" data-v-6248f39b="" class="chart d-flex flex-column"><div data-v-a694c536="" class="title"><span data-v-a694c536="">Postgres query calls by client <i>db-main-0</i>, calls/second</span><!----><!----></div><div data-v-a694c536="" class="chart flex-grow-1"><div data-v-4b029386="" data-v-a694c536="" class="annotations"></div><div data-v-bef9d946="" data-v-a694c536="" class="incidents" style="display: none;"></div><div class="uplot u-hz" style="font: 12px Roboto, sans-serif;"><div class="u-wrap" style="width: 823px; height: 150px;"><div class="u-under" style="left: 60px; top: 10px; width: 743px; height: 100px;"></div><canvas width="823" height="150"></canvas><div class="u-over" style="left: 60px; top: 10px; width: 743px; height: 100px;"><div class="u-cursor-x u-off" style="transform: translate(-10px, 0px);"></div><div class="u-select" style="left: 0px; width: 0px; top: 0px; height: 0px;"></div><div data-v-a694c536="" class="selection" style="display: none;"><div data-v-a694c536="" class="selection-control"><!----></div><div data-v-a694c536="" class="selection-left"><!----></div><div data-v-a694c536="" class="selection-current"><!----></div></div><div data-v-82e75f56="" data-v-a694c536="" class="tooltip tooltip" value="98" style="transform: translate(316px, 98.6406px); display: none;"><div data-v-82e75f56="" class="time">Feb 25, 22:08:35</div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">catalog:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">151.17</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">coroot-cluster-agent:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">1.47</span></div><div data-v-a694c536="" data-v-82e75f56="" class="item"><span data-v-a694c536="" data-v-82e75f56="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" data-v-82e75f56="" class="label">postgres-operator:</span><span data-v-a694c536="" data-v-82e75f56="" class="value">0.00</span></div><!----></div></div><div class="u-axis" style="top: 110px; height: 50px; left: 60px; width: 743px;"></div><div class="u-axis" style="left: 0px; width: 60px; top: 10px; height: 100px;"></div></div></div></div><div data-v-a694c536="" class="legend"><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(0, 172, 193);"></span><span data-v-a694c536="" title="catalog" class="label">catalog</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(251, 140, 0);"></span><span data-v-a694c536="" title="coroot-cluster-agent" class="label">coroot-cluster-agent</span></div><div data-v-a694c536="" class="item" style="opacity: 1;"><span data-v-a694c536="" class="marker" style="background-color: rgb(142, 36, 170);"></span><span data-v-a694c536="" title="postgres-operator" class="label">postgres-operator</span></div></div></div><!----><!----><!----><!----><!----><!----><!----><!----></div><!----><!----><div data-v-4764cfea="" class="text"><h2>Summary</h2>
+<p>The <code>analytics-updater</code> CronJob was co-located with <code>db-main-0</code> on <code>node3</code> and consumed enough CPU to saturate the node, causing CPU scheduling delays that directly increased Postgres query latency.</p>
+</div></div></div><div data-v-1a48d62c="" data-v-6377ac07="" class="mt-5 mb-3 text-h6"><i data-v-1a48d62c="" aria-hidden="true" class="v-icon notranslate mdi mdi-fire-extinguisher theme--light red--text" data-v-6377ac07=""></i> Immediate Fixes</div><div data-v-4764cfea="" data-v-1a48d62c="" class="markdown d-flex flex-wrap" data-v-6377ac07=""><!----><div data-v-4764cfea="" class="text"><p>Prevent <code>analytics-updater</code> from being scheduled on the same node as <code>db-main</code> by adding a pod anti-affinity rule or a dedicated node taint/toleration.</p>
+<p>Alternatively, set CPU resource limits on the CronJob to prevent it from starving co-located workloads:</p>
+<pre><code class="language-bash">kubectl -n default patch cronjob analytics-updater --type='json' -p='[{"op":"add","path":"/spec/jobTemplate/spec/template/spec/containers/0/resources","value":{"limits":{"cpu":"500m"},"requests":{"cpu":"200m"}}}]'
+</code></pre>
+</div></div></div></div></div><!----><!----></div><div data-v-31dcc8cc="" data-v-79f1e126="" class="v-dialog__container"><!----></div><!----><!----></div></div></main></div><div data-v-79f1e126="" role="menu" class="v-menu__content theme--dark rounded-0 " style="min-width: 0px; top: 12px; left: 0px; transform-origin: left top; z-index: 0; display: none;"><div data-v-79f1e126="" class="v-list pa-0 v-sheet theme--dark v-list--dense"><div data-v-79f1e126="" tabindex="-1" class="v-list-item theme--dark"><div data-v-79f1e126="" class="py-2"><div data-v-79f1e126="">Anonymous</div><!----><div data-v-79f1e126="" class="caption grey--text">role: Viewer</div></div></div><hr data-v-79f1e126="" role="separator" aria-orientation="horizontal" class="ma-2 v-divider theme--dark"><div data-v-79f1e126="" class="v-subheader px-4 theme--dark">Theme</div><div data-v-79f1e126="" role="listbox" class="v-item-group theme--dark v-list-item-group"><div tabindex="0" class="v-list-item v-list-item--link theme--dark"><i aria-hidden="true" class="v-icon notranslate mr-1 mdi mdi-weather-sunny theme--dark" style="font-size: 16px;"></i> light </div><div tabindex="0" class="v-list-item v-list-item--link theme--dark"><i aria-hidden="true" class="v-icon notranslate mr-1 mdi mdi-weather-night theme--dark" style="font-size: 16px;"></i> dark </div><div tabindex="0" class="v-list-item v-item--active v-list-item--active v-list-item--link theme--dark"><i aria-hidden="true" class="v-icon notranslate mr-1 mdi mdi-theme-light-dark theme--dark" style="font-size: 16px;"></i> auto </div></div><!----></div></div><div data-v-79f1e126="" role="menu" class="v-menu__content theme--dark rounded-0 v-menu__content--fixed " style="min-width: 188px; top: 729px; left: 188px; transform-origin: left top; z-index: 8; display: none;"><div data-v-79f1e126="" class="v-list pa-0 v-sheet theme--dark v-list--dense"><a data-v-79f1e126="" href="https://demo.coroot.com/p/tbuzvelk" aria-current="page" class="v-list-item--active v-list-item v-list-item--link theme--dark" tabindex="0"> default </a><!----></div></div></div></body></html>

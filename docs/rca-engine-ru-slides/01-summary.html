@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резюме для архитектора · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="00-cover.html">← Предыдущий</a>
+    <a rel="next" href="02-architecture-context.html">Следующий →</a>
+    <span class="slide-count">2 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="summary">
+<header class="section-head"><span class="num">01</span>
+<h2>Резюме для архитектора</h2>
+</header>
+<p class="lead">Представлен <strong>встраиваемый аналитический модуль</strong> для observability-платформы. На входе — топология системы (связи), временные ряды и события изменений. На выходе <strong>ранжированные гипотезы</strong>-что может являться причиной сбоя, его объяснение и полный комплект данных для детального анализа.</p>
+<p>RCA Engine превращает поток разрозненных аномалий в ограниченный список гипотез: где начался сбой, как он распространился и какие бизнес-операции затронуты.</p>
+
+<div class="grid summary-grid">
+<article class="card"><h3>Сократить область поиска</h3>
+<p>RCA Engine проектируется для крупных систем (тысячи сервисов). Для упрощения работа ведется с Инцидентом, включающим подмножество (десятки) систем, их связи, ближайший периметр и их характеристики. Анализ ведется <strong>только внутри этого периметра</strong>.</p>
+</article>
+<article class="card"><h3>Опираться на универсальные данные</h3>
+<p>Использован универсальный набор метрик, которые собираются типовыми методами: <strong>RED</strong> (rate, error, duration) и <strong>USE</strong> (utilization, saturation, error). Это упрощает и сокращает цикл внедрения. Исследованию сбора телеметрии посвящено отдельное исследование <a href="https://telemetry-performance.website.yandexcloud.net/">https://telemetry-performance.website.yandexcloud.net/</a></p>
+</article>
+<article class="card"><h3>Фокус на аномалиях</h3>
+<p>Нештатное поведение систем детектируется за счет долгосрочного наблюдения за состоянием метрик и ранжирования уровня отклонения текущего состояния от сезонного оптимума.</p>
+</article>
+<article class="card"><h3>Разделить причину и следствия</h3>
+<p>Из множества одновременно возникающих событий нужно выделить <strong>первопричину и ее следствия</strong>. Нужно учитывать все доступные факторы: связи систем и их типы, последовательности возникновения отказов в связанных системах, характер поведения и взаимное влияние параметров.</p>
+</article>
+<article class="card"><h3>Предсказуемость в отладке</h3>
+<p>RCA Engine использует множество сложных алгоритмов и предоставляет средства контроля и отладки на каждом этапе. Для настойки используется корпус заготовленных примеров отказов и система оценки качества предсказания. </p>
+</article>
+</div>
+<p>Продуктовая цель — уменьшить время первичной диагностики и ручной настройки мониторинга. Подтверждённого измерения MTTR в эксплуатации в предоставленных материалах нет; поэтому записка не подменяет инженерную ценность недоказанным бизнес-эффектом.</p>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/requirements.md">Требования</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/project-digest.md">Дайджест</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>
