@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модель данных: контекст важнее количества сигналов · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="08-context.html">← Предыдущий</a>
+    <a rel="next" href="10-semantics.html">Следующий →</a>
+    <span class="slide-count">10 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="contracts">
+<header class="section-head"><span class="num">09</span>
+<h2>Модель данных: контекст важнее количества сигналов</h2>
+</header>
+<div class="grid two">
+
+<article class="card">
+
+<h3>Service + Operation</h3>
+<p>USE-сигналы описывают ресурсный периметр сервиса, RED — поведение конкретных операций. Отдельные client/server operations связывают локальную обработку с удалённым вызовом.</p>
+<p>Это позволяет не растворять ошибку малонагруженного API в общей статистике большого сервиса.</p>
+</article>
+
+<article class="card">
+
+<h3>Business Transaction</h3>
+<p>BT — класс бизнес-операций; BTI — отдельное выполнение. Их идентификаторы поступают в trace spans как проектные атрибуты <code>business-transaction-id</code> и <code>business-transaction-instance-id</code>.</p>
+<p>Они не должны молча трактоваться как стандартные атрибуты OpenTelemetry.</p>
+</article>
+
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Объект / поток</th>
+<th>Необходимое содержание</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Топология</td>
+<td>Стабильные entity IDs, типы сущностей, call / containment / hosting связи; snapshot и изменения.</td>
+<td>Ограничить допустимые пути объяснения и связать телеметрию с владельцем.</td>
+</tr>
+<tr>
+<td>AnomalyEvent</td>
+<td>Метрика, entity, время, severity, lifecycle OPEN/CLOSE, доступный BT-контекст.</td>
+<td>Передать факт аномалии независимо от поставщика детектора.</td>
+</tr>
+<tr>
+<td>Metric / probe series</td>
+<td>Исходные значения и обновляемая оценка аномальности во времени.</td>
+<td>Отличать продолжающуюся деградацию от уже восстановившейся сущности.</td>
+</tr>
+<tr>
+<td>ChangeEvent</td>
+<td>Deploy, restart, изменение конфигурации; сущность и время.</td>
+<td>Проверять инициирующее изменение, а не только метрику-симптом.</td>
+</tr>
+<tr>
+<td>Story</td>
+<td>Окно, seeds, аномалии / интервалы, изменения, подграф, затронутые BT.</td>
+<td>Единица вычисления, объяснения и последующего обновления результата.</td>
+</tr>
+<tr>
+<td>RCAVerdict</td>
+<td>Кандидаты, свидетельства, root cause / critical failure / impact; режим анализа.</td>
+<td>Передать результат оператору и системе инцидентов.</td>
+</tr>
+</tbody></table>
+<p>В service-scoped режиме используется окрестность подозрительных сущностей. В BT-scoped режиме поиск ограничивается подграфом бизнес-транзакции и метриками в её контексте. Последний режим особенно полезен для общих сервисов: деградация checkout не должна автоматически превращать все транзакции общего API в один инцидент.</p>
+<div class="note">
+
+<p>Рекомендация для интеграционного контракта: дополнить сообщения <code>schema_version</code>, <code>event_id</code>, <code>event_time</code>, <code>ingested_at</code>, tenant/environment и версией топологии. Это проектное усиление данной записки, а не описание уже проверенного wire-формата.</p>
+</div>
+
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md">architecture.md, §3–5</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/requirements.md">requirements.md, Topology / Business Transactions</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture-redesign-local.md">architecture-redesign-local.md, §3.3–3.6</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

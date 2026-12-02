@@ -1,0 +1,14 @@
+.idea
+.venv
+__pycache__/
+*.pyc
+/dependencies
+/code/notebooks/.ipynb_checkpoints
+
+/rca-engine.iml
+/.claude/memory/
+/.claude/skills/
+!/.claude/skills/verify-plan
+!/.claude/skills/rebuild-rca-slides
+!/.claude/skills/prepare-changeset
+!/.claude/skills/design-data-model

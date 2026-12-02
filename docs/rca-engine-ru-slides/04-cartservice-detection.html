@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study: Шаг 2. Обучаем модели и детектируем аномалии · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="03-cartservice-topology.html">← Предыдущий</a>
+    <a rel="next" href="05-cartservice-story.html">Следующий →</a>
+    <span class="slide-count">5 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="cartservice-detection">
+<header class="section-head"><span class="num">04</span>
+<h2>Case Study: Шаг 2. Обучаем модели и детектируем аномалии</h2>
+</header>
+<figure class="diagram"><img src="cartservice-detection.drawio.png" alt="Обучение на исторических рядах и три аномалии на топологии GetCart"></figure>
+<p>Итого мы видим три проблемы:</p>
+<ul>
+<li>Сервис заказов долго ждёт загрузки корзины</li>
+<li>Сервис корзин медленно отвечает</li>
+<li>В сервисе корзин повышенное потребление CPU</li>
+</ul>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/anomaly-detection.md">Алгоритмы детектирования аномалий</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/holt-winters.md">Holt-Winters</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/root-cause-analysis/rca-design.md#anomaly-event-payload">Формула оценки аномальности</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

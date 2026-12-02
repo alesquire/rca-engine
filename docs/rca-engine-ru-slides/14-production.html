@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эксплуатационные компромиссы и путь к промышленному контуру · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="13-oss.html">← Предыдущий</a>
+    <a rel="next" href="15-roadmap.html">Следующий →</a>
+    <span class="slide-count">15 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="production">
+<header class="section-head"><span class="num">14</span>
+<h2>Эксплуатационные компромиссы и путь к промышленному контуру</h2>
+</header>
+<p>Enterprise-масштаб — направление проектирования, но не характеристика текущего PoC. Целевые 100 тыс. deployments не означают, что Python-прототип обработал граф такого размера. Для обоснования масштаба нужны замеры по cardinality, размеру активных подграфов и частоте пересчётов.</p>
+<table>
+<thead>
+<tr>
+<th>Риск</th>
+<th>Архитектурный ответ / следующая проверка</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Устаревшая или неполная топология</td>
+<td>Контролировать freshness проекции; сохранять topology version в verdict. При недостоверной топологии — статистический fallback с явным снижением полноты объяснения.</td>
+</tr>
+<tr>
+<td>Телеметрия исчезла</td>
+<td>Различать service down, отсутствие трафика и неисправность сбора. Пропуск не равен нормальному значению или нулевой ошибке.</td>
+</tr>
+<tr>
+<td>Общая нагрузка коррелирует всё</td>
+<td>Проверять отдельные workload-driven сценарии, допустимость resource-связей и применимость residualization. Не объявлять рост rate причиной автоматически, но и не исключать перегрузку как возможный источник.</td>
+</tr>
+<tr>
+<td>Дубли, поздние события, перезапуск</td>
+<td>Checkpoint + event-ID deduplication + lateness policy; атомарность состояния и публикации verdict требует отдельного решения.</td>
+</tr>
+<tr>
+<td>Слишком большой fan-out Story</td>
+<td>Ограничивать глубину и размер подграфа, кэшировать допустимые пары, вводить вычислительные бюджеты и backpressure.</td>
+</tr>
+<tr>
+<td>Неустойчивый рейтинг</td>
+<td>Версии verdict, supersedes и правило стабилизации; время стабилизации учитывать в E2E budget.</td>
+</tr>
+<tr>
+<td>Нет causal-модели</td>
+<td>Graph-only verdict вместо отказа всего конвейера. Не подменять отсутствие проверки высокой confidence.</td>
+</tr>
+<tr>
+<td>Конфиденциальность и tenant boundaries</td>
+<td>Изоляция состояния и запросов; контроль доступа к telemetry evidence; редактирование чувствительных атрибутов перед экспортом объяснения.</td>
+</tr>
+</tbody></table>
+<div class="note">
+
+<p>Проверка совместимости NFR: требование реакции менее минуты соседствует с периодом метрик одна минута. Если учесть ожидание следующего sample, подтверждение аномалии и стабилизацию, бюджет может быть исчерпан до RCA. Нужны отдельные SLO «от события» и «от поступления аномалии», либо более частая доставка критичных сигналов.</p>
+</div>
+
+<p>Рекомендация для развёртывания: начать с одного stateful worker и ограниченных подграфов; разделять нагрузку по tenant/environment и области топологии только после измерений. Межпартиционные Stories и общие ресурсы потребуют явной координации. Kafka, Kubernetes и горизонтальное масштабирование сами по себе не решают задачу согласованности аналитического состояния.</p>
+<p>Самонаблюдение модуля должно включать ingest lag, watermark lag, очередь dirty Stories, размер подграфа, время корреляций и PPR, ошибки сходимости, долю fallback, частоту пересмотров top-1 и полноту evidence. Это рекомендуемый эксплуатационный контракт, не заявленная готовая панель.</p>
+<p>Развёртывание, безопасность и эксплуатационные контроли — рекомендации записки.</p>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/requirements.md">requirements.md, NFR и Target volumetrics</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture-redesign-local.md">architecture-redesign-local.md, G1–G4 и §3.6</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md">architecture.md, fallback chain</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/root-cause-analysis/algorithm-short.md">algorithm-short.md, известные ограничения</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>
