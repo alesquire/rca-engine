@@ -109,6 +109,14 @@ function caseStudyBody(tokens) {
     + '</div>\n' + render(rest);
 }
 
+function linkProjectDocuments(tokens) {
+  markdown.walkTokens(tokens, (token) => {
+    if (token.type !== 'link' || /^(?:[a-z][a-z\d+.-]*:|\/\/|#|\?)/i.test(token.href)) return;
+    const repoPath = new URL(token.href, 'https://github.com/' + slideDirectory);
+    token.href = githubDocuments + repoPath.pathname + repoPath.search + repoPath.hash;
+  });
+}
+
 function projectDocuments(tokens) {
   const start = tokens.findIndex((token) => token.type === 'heading' && token.text.trim() === 'Документы проекта');
   if (start < 0) return { content: tokens, panel: '' };
@@ -116,11 +124,7 @@ function projectDocuments(tokens) {
   const end = nextHeading < 0 ? tokens.length : nextHeading;
   const heading = inline(tokens[start]);
   const documentTokens = tokens.slice(start + 1, end);
-  markdown.walkTokens(documentTokens, (token) => {
-    if (token.type !== 'link' || /^(?:[a-z][a-z\d+.-]*:|\/\/|#|\?)/i.test(token.href)) return;
-    const repoPath = new URL(token.href, 'https://github.com/' + slideDirectory);
-    token.href = githubDocuments + repoPath.pathname + repoPath.search + repoPath.hash;
-  });
+  linkProjectDocuments(documentTokens);
   const documents = render(documentTokens);
   return {
     content: [...tokens.slice(0, start), ...tokens.slice(end)],
@@ -128,6 +132,56 @@ function projectDocuments(tokens) {
       + '<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>'
       + heading + '</h3></div>\n<div class="project-documents-links">\n' + documents + '</div>\n</div>\n',
   };
+}
+
+function statusBody(tokens) {
+  const [takeaway, ...rest] = tokens;
+  const label = 'Текущий вывод:';
+  if (takeaway?.type !== 'paragraph' || !takeaway.text.startsWith(label)) return render(tokens);
+  const text = inline(takeaway).replace(label, '<strong>' + label + '</strong>');
+  return '<div class="callout status-takeaway">\n'
+    + '<span class="status-takeaway-icon" aria-hidden="true"></span>\n'
+    + '<p>' + text + '</p>\n</div>\n' + render(rest);
+}
+
+function industryArchitectureBody(tokens) {
+  const [diagram, ...matrix] = tokens;
+  if (!diagram || !imageOnly(diagram) || matrix.length === 0 || matrix.length % 2 !== 0) {
+    throw new Error('Start the architecture slide with a diagram, followed by headings and tables.');
+  }
+  const groups = [];
+  for (let i = 0; i < matrix.length; i += 2) {
+    const [heading, table] = matrix.slice(i, i + 2);
+    if (heading.type !== 'heading' || table.type !== 'table') {
+      throw new Error('Each architecture comparison group needs a heading followed by a table.');
+    }
+    linkProjectDocuments([table]);
+    groups.push('<details name="industry-matrix"' + (i === 0 ? ' open' : '') + '>\n'
+      + '<summary>' + inline(heading) + '</summary>\n'
+      + '<div class="industry-matrix-scroll">\n' + render([table]) + '</div>\n</details>');
+  }
+  return '<div class="industry-comparison">\n' + render([diagram]) + '\n'
+    + '<div class="industry-matrix">\n' + groups.join('\n') + '\n</div>\n</div>';
+}
+
+function developmentWorkflowBody(tokens) {
+  const [architecture, resultHeading, verdict, topology, toolsHeading, tools, checksHeading, checks, ...figures] = tokens;
+  if (!architecture || !imageOnly(architecture)
+      || resultHeading?.type !== 'heading' || verdict?.type !== 'blockquote' || !topology || !imageOnly(topology)
+      || toolsHeading?.type !== 'heading' || tools?.type !== 'list'
+      || checksHeading?.type !== 'heading' || checks?.type !== 'table'
+      || !figures.length || !figures.every(imageOnly)) {
+    throw new Error('The development slide needs architecture, a verdict, topology, tools, checks, and notebook figures.');
+  }
+  linkProjectDocuments([verdict, tools, checks]);
+  const showFigure = (figure) => '<figure class="diagram">' + inline(figure)
+    + '<figcaption>' + escape(figure.tokens[0].text) + '</figcaption></figure>';
+  return '<div class="development-architecture">\n' + showFigure(architecture) + '\n</div>\n'
+    + '<div class="development-result">\n' + render([resultHeading, verdict]) + showFigure(topology) + '\n</div>\n'
+    + '<div class="development-layout">\n<div>\n' + render([toolsHeading, tools]) + '\n</div>\n'
+    + '<div>\n' + render([checksHeading, checks]) + '\n</div>\n</div>\n'
+    + '<details class="development-evidence"><summary>График аномалий и матрицы сходства</summary>\n'
+    + '<div class="development-figures">\n' + figures.map(showFigure).join('\n') + '\n</div>\n</details>';
 }
 
 function updatePage(name, page, source) {
@@ -145,6 +199,9 @@ function updatePage(name, page, source) {
   switch (name) {
     case '01-summary': body = summaryBody(content); break;
     case '03-cartservice-topology': body = caseStudyBody(content); break;
+    case '07-status': body = statusBody(content); break;
+    case '09-industry-architecture': body = industryArchitectureBody(content); break;
+    case '10-development-workflow': body = developmentWorkflowBody(content); break;
     default: body = render(content);
   }
   return page.replace(section, (_, start) => start + '\n<h2>' + inline(title) + '</h2>\n</header>\n' + body + '\n' + panel + '</section>')
