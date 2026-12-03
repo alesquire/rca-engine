@@ -27,6 +27,7 @@
       1. Local skills include [image generation](.claude/skills/imagegen/SKILL.md), [PDF analysis](.claude/skills/pdf/SKILL.md), and [presentations](.claude/skills/presentations/SKILL.md).
 6. [dependencies/](dependencies/) — third-party code installed by [setup.sh](setup.sh), including [RCAEval](dependencies/rcaeval/).
 7. [obsolete/](obsolete/) — archive of superseded material that requires an explicit request to access.
+8. [article/](article/index.html) — rendered RCA Engine article with an [external stylesheet](article/article.css) and [image assets](article/assets/).
 
 ## Root files
 
@@ -36,7 +37,7 @@
 4. [requirements.md](requirements.md) — functional and non-functional requirements.
 5. [glossary.md](glossary.md) — terms and definitions.
 6. [ideas.md](ideas.md) — ideas pending implementation.
-7. [index.html](index.html) — combined Russian RCA Engine presentation.
+7. [index.html](index.html) — redirects existing presentation links to the [rendered article](article/index.html).
 8. [PAPERMILL.md](PAPERMILL.md) — guide to running parameterized notebooks.
 9. [setup.sh](setup.sh) and [setup.bat](setup.bat) — environment bootstrap.
 10. [LICENSE](LICENSE) — project license.

@@ -1,6 +1,6 @@
 # Project Digest — Realtime RCA System
 
-Single entry point tying together goal, architecture, data model, algorithm stack, and current state. Deeper docs are linked, not restated. See [table-of-contents.md](table-of-contents.md) for the folder-level index. Open the [RCA Engine presentation](index.html) for the architecture and worked case study.
+Single entry point tying together goal, architecture, data model, algorithm stack, and current state. Deeper docs are linked, not restated. See [table-of-contents.md](table-of-contents.md) for the folder-level index. Open the [RCA Engine presentation](article/index.html) for the architecture and worked case study.
 
 ## 1. Goal and central constraint
 

@@ -1,0 +1,40 @@
+.combined .slide-page { max-width: none; margin: 0; padding: 0; min-width: 0; }
+.combined .slide-page > .section { margin-top: 22px; }
+.combined .mobile-index { display: none; }
+.repo-card {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0 21px;
+  padding: 11px 10px;
+  border: 1px solid #294d61;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #102d46, #16535f);
+  box-shadow: 0 3px 10px #152c4024;
+  color: #fff;
+}
+.repo-card:hover { background: linear-gradient(135deg, #163d59, #176572); color: #fff; text-decoration: none; }
+.repo-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.repo-card-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff45;
+  border-radius: 8px;
+  background: #ffffff14;
+  color: #bfece9;
+  font: 700 12px/1 Consolas, monospace;
+}
+.repo-card-label { display: block; color: #bfece9; font-size: 11px; line-height: 1.35; }
+.repo-card-name { display: block; color: #fff; font-size: 14px; line-height: 1.4; }
+.repo-card-arrow { color: #bfece9; font-size: 17px; line-height: 1; }
+@media (max-width: 760px) {
+  .combined .mobile-index { display: block; margin-bottom: 12px; }
+}
+@media print {
+  .combined .mobile-index { display: none; }
+  .combined .slide-page > .section { margin: 0; break-before: page; }
+  .combined .slide-page > .cover { break-after: auto; }
+}

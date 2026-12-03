@@ -5,9 +5,10 @@
    1. Add diagrams with a relative Markdown image path.
    2. Put source links under the project documents heading to render them as GitHub links.
    3. Ask Codex to rebuild the slide or start the command below to rebuild on save.
-3. Review the corresponding HTML file after rebuilding.
-4. Edit [slides.css](slides.css) for shared styling.
-5. Open the [combined HTML presentation](../../index.html) to read all slides in one document.
+3. Review the corresponding slide HTML and the [published article](../../article/index.html) after rebuilding.
+4. Edit [slides.css](slides.css) for shared styling and [article.css](article.css) for article-only styles.
+5. Edit the [article template](article-template.html) to change article navigation or page layout.
+6. Keep [the generated article](../../article/index.html), [its stylesheet](../../article/article.css), and [its images](../../article/assets/) together when publishing or opening the article locally.
 
 Run from the project root to rebuild on save, and press Ctrl+C to stop.
 
@@ -28,5 +29,6 @@ node .claude/skills/rebuild-rca-slides/scripts/rebuild-slides.mjs --watch
 9. [Анализ отраслевых решений](08-context.html)
 10. [Типовая архитектура RCA](09-industry-architecture.html)
 11. [Как ведём разработку и отладку RCA](10-development-workflow.html)
-12. [Эксплуатационные компромиссы и путь к промышленному контуру](11-production.html)
-13. [План развития с критериями приёмки](12-roadmap.html)
+12. [Детектирование аномалий. Шаг 1 — классификация](11-anomaly-classification.html)
+13. [Детектирование аномалий. Шаг 2 — обучение модели](12-anomaly-model-training.html)
+14. [План развития с критериями приёмки](13-roadmap.html)
