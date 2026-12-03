@@ -14,15 +14,15 @@ Categorize a non-negative `request-per-second` (RPS) metric into a shape class, 
 
 ## 2. Categories
 
-Five shape classes, each bound to one detection strategy and one predictability regime.
+Five RPS shape classes select the [prototype detection policy](../../rca-engine-ru-slides/11-anomaly-classification.html).
 
 | category | shape | detection strategy | typical predictability |
 |---|---|---|---|
-| `smooth` | strong daily seasonality, low noise | seasonal model (Holt-Winters / STL profile) | high |
-| `noizy` | daily seasonality buried in noise | seasonal model, wide residual band | medium |
-| `rare` | mostly zero, sparse non-zero events | event/count model, no value prediction | low |
-| `flat-rate` | single constant level, tiny jitter | constant band around `L` | high |
-| `stairs` | piecewise-constant, level shifts | changepoint + per-segment constant | medium |
+| `smooth` | strong daily seasonality, low noise | Holt-Winters with a ±10% tolerance around the forecast | high |
+| `noizy` | daily seasonality buried in noise | Holt-Winters with a ±25% tolerance around the forecast | medium |
+| `rare` | mostly zero, sparse non-zero events | fixed upper threshold without model fitting | low |
+| `flat-rate` | single constant level, tiny jitter | fixed lower threshold without model fitting | high |
+| `stairs` | piecewise-constant, level shifts | excluded from detection while level shifts remain unpredictable for the current model | level shifts outside model scope |
 
 ### 2.1 Generating process
 

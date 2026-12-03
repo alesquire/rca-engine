@@ -329,6 +329,10 @@ stop
 
 **Key difference from SARIMA:** Holt-Winters optimization has only 3 parameters ($\alpha, \beta, \gamma$) regardless of model complexity. SARIMA may have 6+ coefficients. This is why HW is faster to fit.
 
+**Local CPU measurement.** The RCA baseline uses additive seasonality with trend disabled. On an AMD Ryzen 9 9950X with one compute thread, `statsmodels` 0.14.6 took a median of **18.2 ms of process CPU time** and **18.8 ms elapsed per fit** across seven batches of 30 fits after one warm-up. The first 14 days of [`smooth/90.csv`](../../../data/timeseries/rate/smooth/90.csv) were aligned to a one-minute grid of 20,160 points by interpolating 20 missing training values. The period was 1,440 steps. Initialization used the first two cycles, then L-BFGS-B optimized α and γ without a brute-force search and converged in 15 iterations. Fitted values were α = 0.553 and γ = 0.121. Timing includes initialization and fitting. CSV loading, resampling, imports, and forecasting happen outside the measurement.
+
+The [slide plot](../../rca-engine-ru-slides/holt-winters-metric-fit.png) compares a full day of observations on day 16 with forecasts fitted on the first 14 days for [smooth/43](../../../data/timeseries/rate/smooth/43.csv) and [noizy/86](../../../data/timeseries/rate/noizy/86.csv). The tolerance is ±10% of the forecast for `smooth` and ±25% for `noizy`. The plot shows both bands on the same percent scale. A controlled drop was added to `smooth` by reducing its observations by 40% for 24 minutes. The `noizy` observations remain as recorded. Coverage within the band is 88.8% and 99.9%, respectively, for the displayed examples.
+
 ### What gets stored after learning
 
 | Stored value | Purpose |
@@ -411,7 +415,7 @@ Notice: same phase (morning, $S = +10$), but 2 ms higher due to the trend ($5 \t
 
 ## Online update — learning never stops
 
-A unique property of Holt-Winters: when a new observation arrives that is **not** anomalous, the model can **update its state** without re-training from scratch.
+Holt-Winters can update its state when the detector accepts a new observation as normal. The fitted coefficients remain fixed during the update. The RCA variant uses level and seasonality and omits the trend term.
 
 After accepting $X_t$ as normal:
 
@@ -427,9 +431,9 @@ $$
 S_t = \gamma \cdot (X_t - L_t) + (1 - \gamma) \cdot S_{t-s}
 $$
 
-The updated $L_t, T_t, S_t$ are written back to the baseline YAML. This is O(1) — a few multiplications. No other algorithm in our toolkit supports this.
+The recursive update changes the level and the seasonal component for the current phase. The slide examples use a frozen state after fitting, and the RCA prototype has yet to implement online state updates or automatic refitting.
 
-**When to skip the update:** if the observation is flagged as anomalous ($\lvert z_t \rvert > 3$), do **not** update — the anomalous value would corrupt the model. This is the "robust" mode referenced in WatchDog PDF §3.2.3.
+**When to skip the update:** hold the current state when the configured detector flags the observation. This keeps the anomaly out of the normal baseline.
 
 ---
 

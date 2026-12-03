@@ -12,6 +12,7 @@ description: Rebuild the Russian RCA Engine presentation from its Markdown sourc
    - For a document panel, use the heading `## Документы проекта` and add the links below it, preferably as a list. The renderer places the panel at the bottom of the slide and resolves relative document paths against the [RCA Engine repository’s `main` branch](https://github.com/alesquire/rca-engine/tree/main).
    - Keep the document links supplied by the user. Leave model YAML links and other new references for the user to add.
 4. A slide needs a same-named Markdown source and HTML page. If asked to convert an HTML-only slide, first migrate its content and verify that any embedded diagrams, tables and references survive the conversion. The renderer uses the HTML page's navigation and stylesheet and replaces its content section.
-5. Report the generated files or surface any build errors. Read the updated HTML to check larger layout or diagram changes.
+5. The rebuild also renders the single-page article to `article/index.html` with an external stylesheet and images under `article/assets/`.
+6. Edit the article template and styles in `docs/rca-engine-ru-slides/`. Report the generated files or surface any build errors. Read the updated HTML to check larger layout or diagram changes.
 
 The script uses Node.js and Marked. It resolves an installed Marked package or the copy bundled with the local Codex runtime. The build runs locally and uses UTF-8.

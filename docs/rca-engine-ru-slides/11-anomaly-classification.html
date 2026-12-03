@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Детектирование аномалий. Шаг 1 — классификация · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="10-development-workflow.html">← Предыдущий</a>
+    <a rel="next" href="12-anomaly-model-training.html">Следующий →</a>
+    <span class="slide-count">12 / 14</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="anomaly-classification">
+<header class="section-head"><span class="num">11</span>
+<h2>Детектирование аномалий. Шаг 1 — классификация</h2>
+</header>
+<div class="anomaly-takeaway"><p><strong>Метрики ведут себя по-разному.</strong> Форма ряда определяет, нужна ли модель нормы и насколько чувствительно реагировать на отклонения.</p>
+</div>
+<div class="anomaly-classification-layout">
+<figure class="diagram"><img src="../analysis/anomaly-detection/images/category-waveforms.png" alt="Пять форм рядов RPS: smooth, noizy, rare, flat-rate и stairs"></figure>
+
+<div class="anomaly-policy">
+<ol>
+<li>Собрали корпус типовых метрик RED и USE из <a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/rcaeval/operation-level-data.md#1-datasets-with-pre-extracted-operation-level-timeseries">тестовых сценариев RCAEval</a>.</li>
+<li>Просмотрели графики метрик и <a href="https://github.com/alesquire/rca-engine/blob/main/plan/step.1.27.timeseries-classification.md#step-description">вручную разметили пять классов</a>.</li>
+<li>Извлекли признаки формы. Каждый ряд даёт набор характеристик:  <a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/categorization.md#32-how-the-fourier-spectrum-drives-the-decision">спектр Фурье</a> даёт периодичность, а автокорреляция, доля нулей и изменения уровня помогают различать сезонность, шум и ступени.</li>
+<li>Обучили <a href="https://github.com/alesquire/rca-engine/blob/main/code/notebooks/classification/pretrain.ipynb">многоклассовую логистическую регрессию</a> на размеченных примерах, чтобы выбирать правило по классу нового ряда.</li>
+<li>Проверили качество классификации на тестовом корпусе.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Класс</th>
+<th>Форма ряда</th>
+<th>Обучение модели</th>
+<th>Детектирование аномалий</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/smooth/">smooth</a></td>
+<td>Плавная сезонность, мало шума</td>
+<td>Holt–Winters</td>
+<td>Допуск ±10% от прогноза.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/noizy/">noizy</a></td>
+<td>Сезонность на фоне шума</td>
+<td>Holt–Winters</td>
+<td>Допуск ±25% от прогноза.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/rare/">rare</a></td>
+<td>Почти всегда ноль, редкие всплески</td>
+<td>Без обучения</td>
+<td>Срабатывание выше фиксированного порога.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/flat-rate/">flat-rate</a></td>
+<td>Почти постоянное ненулевое значение</td>
+<td>Единократное определение порога</td>
+<td>Срабатывание ниже фиксированного порога.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/stairs/">stairs</a></td>
+<td>Постоянные участки со скачками уровня</td>
+<td>Без обучения</td>
+<td>Пропускаем. Уровни имеют случайный характер.</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/tree/main/data/timeseries/rate/">Размеченные ряды RPS</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/images/category-waveforms.png">Графики пяти классов</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/images/category-periodograms.png">Периодограммы классов</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/categorization.md">Методика классификации</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/code/notebooks/classification/categorize.ipynb">Ноутбук классификации</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -518,10 +518,10 @@ stop
 | Baseline Learning       | Telemetry     | Learn baselines for dynamic Key Metrics     | Statsmodels (SARIMA, Holt-Winters); DoWhy GCM mechanisms (optional)                                        |
 | Anomaly Detection       | Telemetry     | Static + dynamic threshold detection        | Custom Z-score/EWMA in Python; BARO change-point; Holt-Winters                                             |
 | Event Detection         | Telemetry     | Detect deploys, config changes              | Custom Python service; OTel Collector processors                                                           |
-| Topology Discovery      | Catalog       | Build service graph                         | OTel servicegraph processor; Coroot; SkyWalking STAM                                                       |
+| Topology Discovery      | Catalog       | Build service graph                         | [OpenTelemetry Service Graph Connector](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector); Coroot; SkyWalking STAM |
 | API Clustering          | Catalog       | Discover endpoints, build endpoint topology | Custom Python (OTel http.route + regex URL normalization + NetworkX). Ref: SkyWalking STAM, Dynatrace SDv2 |
 | BT Discovery            | Catalog       | Build BT topologies from traces             | Custom Python service. Ref: Dynatrace Request Naming                                                       |
-| Entity Catalog Storage  | Catalog       | Persist entities, topologies, endpoints     | NetworkX DiGraph + SQLite/PostgreSQL; Neo4j for production scale                                           |
+| Entity Catalog Storage  | Catalog       | Persist entities, topologies, endpoints     | [ArangoDB](https://docs.arangodb.com/stable/graphs/) as an external graph store option; NetworkX DiGraph + SQLite/PostgreSQL; Neo4j for production scale |
 | RCA Topology Storage    | RCA           | Local topology copy for RCA                 | NetworkX DiGraph + SQLite/PostgreSQL; Neo4j for production scale                                           |
 | Model Store             | RCA           | Persist learned models                      | File-based (pickle/joblib) + SQLite metadata; MLflow Model Registry at scale                               |
 | Story Builder           | RCA           | Cluster events into Stories                 | Custom Python + NetworkX; MicroHECL/MicroRCA subgraph logic                                                |
