@@ -227,7 +227,10 @@
 .summary-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .summary-grid > .card { grid-column: span 2; }
 .summary-grid:has(> .card:nth-child(5):last-child) > .card:nth-child(n+4) { grid-column: span 3; }
-#summary .summary-grid h3 { font-size: var(--slide-card-title); line-height: 1.3; }
+#summary .summary-grid h3, #problem .summary-grid h3 { font-size: var(--slide-card-title); line-height: 1.3; }
+@media (min-width: 901px) {
+  #problem .summary-grid > .card { grid-column: span 3; }
+}
 @media (max-width: 900px) {
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-grid > .card,

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>План развития · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="14-data-model.html">← Предыдущий</a>
+
+    <span class="slide-count">16 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="roadmap">
+<header class="section-head"><span class="num">15</span>
+<h2>План развития</h2>
+</header>
+<div class="roadmap">
+<article>
+<h3>Перейти на персистентное хранилище</h3>
+<p>Единое хранилище топологии, метрик, аномалий и инцидентов</p>
+
+</article>
+<article>
+<h3>Работа в реальном времени</h3>
+<p>Получение телеметрии в реальном времени, дообучение и детектирование с шагом не реже чем 30 секунд</p>
+
+</article>
+<article>
+<h3>Аналитические модели отказов известных систем</h3>
+<p>Для некоторых кластерных систем (БД, Кафка, S3 и т.д.) поведение при сбоях известно исходя из дизайна в частности как функция от доступности кворума. Это поведение может быть автоматом вычислено и проверено.</p>
+
+</article>
+<article>
+<h3>Жизненный цикл Инцидента</h3>
+<p>Нужно уметь не только открывать инцидент, когда случается проблема, но и закрывать его, перемещая в историю, когда проблема устранена</p>
+
+</article>
+<article>
+<h3>Обучение причинно-следственной модели</h3>
+<p>На основании накопленного багажа инцидентов собирать причинно-следственную модель между отказами и возможными причинами</p>
+
+</article>
+</div>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture-redesign-local.md">architecture-redesign-local.md, §3–4</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md">architecture.md, целевой causal-слой</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

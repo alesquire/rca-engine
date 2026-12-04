@@ -5,7 +5,7 @@ description: Rebuild the Russian RCA Engine presentation from its Markdown sourc
 
 # Rebuild RCA Engine slides
 
-1. From the project root, run `node .claude/skills/rebuild-rca-slides/scripts/rebuild-slides.mjs 00` for the cover, `01` for the summary, `02` for architecture context, or omit the number to rebuild all slides with a Markdown source.
+1. From the project root, run `node .claude/skills/rebuild-rca-slides/scripts/rebuild-slides.mjs 00` for the cover, `01` for the problem, `02` for the summary, or omit the number to rebuild all slides with a Markdown source.
 2. Use `--watch` for automatic rebuilds on save while the command is running. An optional slide number limits watch mode to that slide.
 3. Edit the Markdown sources in `docs/rca-engine-ru-slides/` to regenerate the HTML slides. Keep links and diagram paths relative to the Markdown file. An image on its own line becomes a responsive figure.
    - Save presentation diagrams as `*.drawio.png` with the Draw.io diagram embedded, and link that same file from Markdown.

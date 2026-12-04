@@ -198,6 +198,29 @@ function anomalyClassificationBody(tokens) {
     + '<div class="anomaly-policy">\n' + render([method, policies]) + '</div>\n</div>';
 }
 
+function roadmapBody(tokens) {
+  const separator = tokens.findIndex((token) => token.type === 'hr');
+  const roadmap = separator === -1 ? tokens : tokens.slice(0, separator);
+  const afterRoadmap = separator === -1 ? [] : tokens.slice(separator + 1);
+  const output = [];
+  let insideStage = false;
+  for (const token of roadmap) {
+    if (token.type === 'heading' && token.depth === 2) {
+      if (insideStage) output.push('</article>');
+      const title = inline(token);
+      const phase = /^(Этап [A-Z])\. (.+)$/u.exec(title);
+      output.push('<article>');
+      if (phase) output.push('<p><span class="phase">' + phase[1] + '</span></p>');
+      output.push('<h3>' + (phase ? phase[2] : title) + '</h3>');
+      insideStage = true;
+    } else {
+      output.push(render([token]).replace(/^<p><strong>Gate:<\/strong>/, '<p class="gate">Gate:'));
+    }
+  }
+  if (insideStage) output.push('</article>');
+  return '<div class="roadmap">\n' + output.join('\n') + '\n</div>\n' + render(afterRoadmap);
+}
+
 function updatePage(name, page, source) {
   const [title, ...tokens] = markdown.lexer(source.replace(/^\uFEFF/, '')).filter((token) => token.type !== 'space');
   if (title?.type !== 'heading' || title.depth !== 1) throw new Error('Start the Markdown file with a level-one title.');
@@ -210,17 +233,23 @@ function updatePage(name, page, source) {
   const section = /(<section class="section" id="[^"]+">\s*<header class="section-head"><span class="num">[^<]+<\/span>)\s*<h2>[\s\S]*?<\/section>(?=\s*<\/main>)/;
   if (!section.test(page)) throw new Error('The target HTML page has no slide section.');
   let body;
-  switch (name) {
-    case '01-summary': body = summaryBody(content); break;
-    case '03-cartservice-topology': body = caseStudyBody(content); break;
-    case '07-status': body = statusBody(content); break;
-    case '09-industry-architecture': body = industryArchitectureBody(content); break;
-    case '10-development-workflow': body = developmentWorkflowBody(content); break;
-    case '11-anomaly-classification': body = anomalyClassificationBody(content); break;
-    case '12-anomaly-model-training':
+  switch (name.slice(3)) {
+    case 'problem':
+    case 'summary': body = summaryBody(content); break;
+    case 'cartservice-topology': body = caseStudyBody(content); break;
+    case 'status': body = statusBody(content); break;
+    case 'industry-architecture': body = industryArchitectureBody(content); break;
+    case 'development-workflow': body = developmentWorkflowBody(content); break;
+    case 'anomaly-classification': body = anomalyClassificationBody(content); break;
+    case 'anomaly-model-training':
       linkProjectDocuments(content);
       body = summaryBody(content);
       break;
+    case 'data-model':
+      linkProjectDocuments(content);
+      body = render(content);
+      break;
+    case 'roadmap': body = roadmapBody(content); break;
     default: body = render(content);
   }
   return page.replace(section, (_, start) => start + '\n<h2>' + inline(title) + '</h2>\n</header>\n' + body + '\n' + panel + '</section>')
