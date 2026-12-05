@@ -1,6 +1,6 @@
 # Модель данных
 
-**Входные данные** — [топология, реестр метрик и временные ряды](../../code/notebooks/orchestrator/rca_orchestrator.py#L130-L145).
+**Входные данные** — [топология, реестр метрик и временные ряды](../../code/rca/engine/orchestrator/rca_orchestrator.py#L130-L145).
 
 **Результат работы** — [`Story`](../contracts/entity-contracts.md#story) (Инцидент) с обнаруженными аномалиями, подграфом инцидента и ранжированными кандидатами в первопричины.
 
@@ -23,6 +23,6 @@
 ## Документы проекта
 
 - [Контракт сущностей RCA](../contracts/entity-contracts.md)
-- [Оркестратор прототипа](../../code/notebooks/orchestrator/rca_orchestrator.py)
+- [Оркестратор прототипа](../../code/rca/engine/orchestrator/rca_orchestrator.py)
 - [Исходная схема PlantUML](rca-data-model.puml)
 - [Модель топологии в PlantUML](rca-topology-model.puml)

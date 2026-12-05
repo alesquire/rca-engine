@@ -1,5 +1,5 @@
 ### Step input
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 * [Graph vs causal RCA summary](../docs/external-documents/rca-graph-vs-causal-merged.md#executive-summary)
 * [candidates_architecture.md](../docs/analysis/generic-rca-architecture.md)
 

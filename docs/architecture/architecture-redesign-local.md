@@ -28,9 +28,9 @@ Deliverable of [step.1.30.architecture-refresh.md](../../plan/step.1.30.architec
 
 | # | Gap | Where it lives today | Consequence |
 |---|---|---|---|
-| G1 | Anomaly lifecycle ignored: only `AnomalyRaised` timestamps are consumed; metric states between events and `AnomalyNormalized` are unused | `lifecycle` field exists in the contract ([entity-contracts.md#anomaly-event](../contracts/entity-contracts.md#anomaly-event)) but [`detect_anomalies()`](../../code/notebooks/orchestrator/rca_orchestrator.py) drops every CLOSE event; probe series used only in the `co_anomalous` Jaccard fallback | Story never shrinks; teleport mass frozen at detection-time severity; recovered entities keep ranking as suspects |
+| G1 | Anomaly lifecycle ignored: only `AnomalyRaised` timestamps are consumed; metric states between events and `AnomalyNormalized` are unused | `lifecycle` field exists in the contract ([entity-contracts.md#anomaly-event](../contracts/entity-contracts.md#anomaly-event)) but [`detect_anomalies()`](../../code/rca/engine/orchestrator/rca_orchestrator.py) drops every CLOSE event; probe series used only in the `co_anomalous` Jaccard fallback | Story never shrinks; teleport mass frozen at detection-time severity; recovered entities keep ranking as suspects |
 | G2 | Severity normalization brittle across metrics | `1−exp(−ratio/3)` + `ANOM_FLOOR` + `_USE_SIGNIFICANCE` ([rca-design.md §Model parameters](../root-cause-analysis/rca-design.md#model-parameters)) | `ratio` is not comparable across metric families; CPU 1%→3% scores like 60%→99% ([algorithm-extensions.md §3.11](../root-cause-analysis/algorithm-extensions.md#311-baro-nonparametric-robust-scorer)) |
-| G3 | Not re-entrant: only total recalculation from scratch | `calculate()` runs load → detect → stories → graph → PPR → verdict as one pass with no persistent state | New samples/events require full recomputation; no realtime operation path (<1 min E2E NFR — [requirements.md §NFR](../../requirements.md#non-functional-requirements)) |
+| G3 | Not re-entrant: only total recalculation from scratch | `calculate()` runs load → detect → stories → graph → PPR → verdict as one pass with no persistent state | New samples/events require full recomputation; no realtime operation path (<1 min E2E NFR — [requirements.md §NFR](../requirements.md#non-functional-requirements)) |
 | G4 | Magic numbers: skipped [step.1.28](../../plan/step.1.28.heuristics-algorithm-removal.md) / [step.1.29](../../plan/step.1.29.sequential-story-processing.md) left ~15 hand-tuned knobs | Parameter table in [rca-design.md §Model parameters](../root-cause-analysis/rca-design.md#model-parameters); seed γ/τ in [algorithm-extensions.md §3.4/§3.6](../root-cause-analysis/algorithm-extensions.md#34-causality-matrix-registry) | Verdicts hold only where the knobs were tuned; edge-weight arithmetic (`γ · max\|Pearson\|`) is a heuristic proxy for causality |
 
 3. G1–G3 and the knob-retirement half of G4 are resolved at this level; replacing the scoring arithmetic itself is Level 2 ([architecture-redesign-strategic.md](architecture-redesign-strategic.md)).
@@ -102,7 +102,7 @@ state Story {
 
 3. Residual models ([algorithm-extensions.md §3.3](../root-cause-analysis/algorithm-extensions.md#33-rate-as-trigger-r1--workload-residualization)) are fitted on the pre-incident window only, so their coefficients are computed once per Story and cached — incremental ticks never refit them.
 4. Per-tick cost is bounded by `O(edges of open Stories × window length)`; full-graph work never recurs after Story creation.
-5. Correctness gate: for every regression dataset, replaying tick-by-tick through the incremental path must end in the same final Verdict as the batch path ([regression-test.py](../../code/notebooks/execution/regression-test.py) extended with an equivalence check).
+5. Correctness gate: for every regression dataset, replaying tick-by-tick through the incremental path must end in the same final Verdict as the batch path ([regression-test.py](../../code/rca/engine/execution/regression-test.py) extended with an equivalence check).
 6. The sequential emulation designed in [step.1.29](../../plan/step.1.29.sequential-story-processing.md) is thereby promoted from an experiment to the production execution model; the batch path remains as the cold-start/backfill mode.
 7. Verdict publication uses the stability rule from step 1.29: publish when top-1 is unchanged for `STABLE_RUN` consecutive recomputations; republish on change with a supersedes link.
 
@@ -124,14 +124,14 @@ Implements [C1](#21-c1--anomaly-interval-lifecycle) plus the catch-up entry poin
 
 | # | Step | Gate |
 |---|---|---|
-| 1 | **New dataset `basic-lifecycle`** — a `basic-*`-family scenario whose fault recovers mid-capture; `anomaly_events/` contains paired OPEN and CLOSE events; `config.yaml` carries a `lifecycle` block (recovery time, close time, expected final Story status `COOLING`); registered in [datasets.yaml](../../code/notebooks/execution/datasets.yaml) as the lifecycle demonstrator | dataset loads; OPEN/CLOSE pairs validate |
+| 1 | **New dataset `basic-lifecycle`** — a `basic-*`-family scenario whose fault recovers mid-capture; `anomaly_events/` contains paired OPEN and CLOSE events; `config.yaml` carries a `lifecycle` block (recovery time, close time, expected final Story status `COOLING`); registered in [datasets.yaml](../../code/rca/engine/execution/datasets.yaml) as the lifecycle demonstrator | dataset loads; OPEN/CLOSE pairs validate |
 | 2 | **Interval assembly + `Story.status`** — pair events into `AnomalyInterval`, add Story states; teleport still reads raised-time scores (pure model change) | full regression green |
 | 3 | **CLOSE routing + frozen correlation window + teleport-from-probes** — stop dropping CLOSE events; window ends at `last t_close + close_grace`; teleport reads probe at `t_now` over open intervals | regression green + `basic-lifecycle` lifecycle checks pass |
 | 4 | **`OrchestratorState` + `recalculate(t_now)`** — persisted checkpoint, delta ingestion, dirty-Story recompute, verdict history | equivalence + idempotency gates ([§3.7](#37-verification-gates)) |
 | 5 | *(optional)* **Interval-overlap `sim_time`** — retires `TAU`; independent of C2 | Avg@5 gate |
 
 1. Every step ships with its notebook section and the [entity-contracts.md](../contracts/entity-contracts.md) update, per project discipline ([algorithm-extensions.md §5.5](../root-cause-analysis/algorithm-extensions.md#5-open-items)).
-2. `basic-lifecycle` timeline ([generator](../../code/notebooks/utils/gen-basic-datasets.py); fault = `basic-latency` spike on `B.server1` + upstream callers, recovering at 22:30):
+2. `basic-lifecycle` timeline ([generator](../../code/rca/engine/utils/gen-basic-datasets.py); fault = `basic-latency` spike on `B.server1` + upstream callers, recovering at 22:30):
 
 ```mermaid
 xychart-beta
@@ -164,7 +164,7 @@ gantt
 ### 3.2 Operating constraints
 
 1. Metrics and probes are produced and updated externally; the Orchestrator only reads them ([rca-design.md §Input Assumptions](../root-cause-analysis/rca-design.md#input-assumptions)).
-2. Primary mode is `config.external_anomalies: true`: the external engine supplies both `open` and `close` events; the internal detector already emits alternating OPEN/CLOSE per metric ([`_detect_anomaly_events`](../../code/notebooks/orchestrator/rca_orchestrator.py)) and remains the fallback — one pairing design covers both modes.
+2. Primary mode is `config.external_anomalies: true`: the external engine supplies both `open` and `close` events; the internal detector already emits alternating OPEN/CLOSE per metric ([`_detect_anomaly_events`](../../code/rca/engine/orchestrator/rca_orchestrator.py)) and remains the fallback — one pairing design covers both modes.
 3. Two entry points on `RCAOrchestrator`:
    1. `calculate()` — from scratch; existing public contract preserved; becomes the cold-start/backfill path.
    2. `recalculate(t_now)` — catches up all metric, probe, and event changes since the previous invocation, using a persisted checkpoint.
@@ -173,7 +173,7 @@ gantt
 
 | Site | Today | Target |
 |---|---|---|
-| `detect_anomalies()` | drops `lifecycle=close` events ([rca_orchestrator.py](../../code/notebooks/orchestrator/rca_orchestrator.py) `detect_anomalies`) | keeps both; CLOSE routed to interval matching, never to clustering |
+| `detect_anomalies()` | drops `lifecycle=close` events ([rca_orchestrator.py](../../code/rca/engine/orchestrator/rca_orchestrator.py) `detect_anomalies`) | keeps both; CLOSE routed to interval matching, never to clustering |
 | Story evidence | flat `List[AnomalyEvent]` | `AnomalyInterval {metric_id, entity, t_open, t_close?, source events}` |
 | Story | no lifecycle | `status ∈ {ACTIVE, COOLING, CLOSED}` (state diagram in [C1](#21-c1--anomaly-interval-lifecycle).6) |
 | Correlation window | `[first anomaly, config.sample_interval.end_time]` | `[first t_open, min(t_now, last t_close + close_grace)]` |
@@ -200,7 +200,7 @@ gantt
 ### 3.6 recalculate() processing
 
 1. Delta definition: rows with `time > t_checkpoint` in timeseries/probes; anomaly events not in `processed_event_ids` (id-dedupe covers late arrivals within a lateness horizon; the watermark trails `t_checkpoint` by that horizon).
-2. PoC reads re-load the files and filter by the checkpoint; the target replaces the file read with an incremental storage query — a configuration change per the future-proofing constraint ([requirements.md §Key Architectural Constraints](../../requirements.md#key-architectural-constraints)).
+2. PoC reads re-load the files and filter by the checkpoint; the target replaces the file read with an incremental storage query — a configuration change per the future-proofing constraint ([requirements.md §Key Architectural Constraints](../requirements.md#key-architectural-constraints)).
 3. Per-input actions:
 
 | Input in delta | Action | Dirty scope |
@@ -236,7 +236,7 @@ stop
 
 ### 3.7 Verification gates
 
-1. **Equivalence**: on every regression dataset, one `calculate()` and a `recalculate` replay (whole range as 1 batch, and per-tick batches) end in the same final verdict — [regression-test.py](../../code/notebooks/execution/regression-test.py) extended.
+1. **Equivalence**: on every regression dataset, one `calculate()` and a `recalculate` replay (whole range as 1 batch, and per-tick batches) end in the same final verdict — [regression-test.py](../../code/rca/engine/execution/regression-test.py) extended.
 2. **Idempotency**: a second `recalculate` with no new input changes nothing (state hash and verdict identical).
 3. **Lifecycle**: on `basic-lifecycle`, Stories reach COOLING/CLOSED, the correlation window freezes at `last t_close + close_grace`, and the post-recovery verdict equals the frozen-window verdict.
 4. **No regression**: all corpus datasets keep `ac_at_1`/`ac_at_3` ([algorithm-extensions.md §4.2](../root-cause-analysis/algorithm-extensions.md#42-current-state)).

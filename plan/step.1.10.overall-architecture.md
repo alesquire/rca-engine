@@ -1,5 +1,5 @@
 ### Step input
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 * [architecture.md](../docs/architecture/architecture.md)
 * [data-model.md](../docs/observability-catalog/data-model/data-model.md)
 

@@ -8,10 +8,10 @@
 
 ### Рабочие инструменты
 
-1. [Основной модуль RCA](../../code/notebooks/orchestrator/rca_orchestrator.py) реализует стадии отдельными методами и вызывает их по порядку в `calculate()`.
-2. [Ноутбук RCA](../../code/notebooks/rca-notebook.ipynb) объясняет формулы, вызывает те же методы по шагам и показывает промежуточные результаты.
-3. [Регрессионный тест](../../code/notebooks/execution/regression-test.py) прогоняет один или несколько наборов из [списка сценариев](../../code/notebooks/execution/datasets.yaml) и проверяет результаты.
-4. [Обучение ML](../../code/notebooks/classification/pretrain.ipynb) и [классификация рядов](../../code/notebooks/classification/categorize.ipynb) помогают группировать ряды по форме для выбора подхода к детекции.
+1. [Основной модуль RCA](../../code/rca/engine/orchestrator/rca_orchestrator.py) реализует стадии отдельными методами и вызывает их по порядку в `calculate()`.
+2. [Ноутбук RCA](../../code/rca/notebooks/rca-notebook.ipynb) объясняет формулы, вызывает те же методы по шагам и показывает промежуточные результаты.
+3. [Регрессионный тест](../../code/rca/engine/execution/regression-test.py) прогоняет один или несколько наборов из [списка сценариев](../../code/rca/engine/execution/datasets.yaml) и проверяет результаты.
+4. [Обучение ML](../../code/anomaly-detection/notebooks/pretrain.ipynb) и [классификация рядов](../../code/anomaly-detection/notebooks/categorize.ipynb) помогают группировать ряды по форме для выбора подхода к детекции.
 
 ### Проверки по стадиям
 

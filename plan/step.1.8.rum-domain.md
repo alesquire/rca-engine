@@ -1,10 +1,10 @@
 ### Step input
-[requirements.md](../requirements.md)
+[requirements.md](../docs/requirements.md)
 
 ### Step description
 We have to prepare a comprehensive document that describes, how modern tools handle user interactions with software systems trough Web and Mobile applications. So-called Real User Monitoring scenarios. I have created and empty document [real-user-monitoring.md](../docs/analysis/real-user-monitoring.md). Place all results to this document.
 The following aspects should be covered - a dedicated chapter per substep. Note that you'll need to refer to external documents multiple times during substeps. Pre-read all the substeps and make an excerpts/cached inputs that will help you to handle all substeps.
-Refer to requirements section [requirements.md](../requirements.md#5-real-user-monitoring) to align with scenario expectations. 
+Refer to requirements section [requirements.md](../docs/requirements.md#5-real-user-monitoring) to align with scenario expectations. 
 
 #### Substep 1. Reference systems
 Find market leaders - the most advanced and widely used tools that cover the topic. At least the following engines and tools should be considered (not limited to- find at least 7 of them):

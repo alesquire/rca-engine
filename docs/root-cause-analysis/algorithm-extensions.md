@@ -39,7 +39,7 @@ Statuses: **Done** — code shipped, notebook section in place, regression verif
 | 1 | [rc_role classification + Verdict field](#31-rc_role-classification--verdict-field) | (foundational) | **Done** | `dto/kmr.py`, `dto/verdict.py` |
 | 2 | [Down-service operation inheritance](#32-down-service-operation-inheritance) | down microservice's operations go silent; call edge into them and containment edge out of them both collapse to 0 (`basic-outage`) | **Done** | `RCAOrchestrator._inherit_down_service_telemetry` |
 | 3 | [Rate as trigger: R1 + workload residualization](#33-rate-as-trigger-r1--workload-residualization) | rate confounds resource × symptom correlations; rate ranks as RC despite being workload (`database-rate`, `database-overflow`, test_app throttling cascade) | **Done** | `_build_workload_residuals` + R1 in `anomaly_score` and `_dst_anomaly_candidates`; retires `rate_trigger_kappa` |
-| 4 | [Causality matrix registry](#34-causality-matrix-registry) | causal knowledge scattered across `_pair_compatible`, `λ_perim`, `rate_trigger_kappa`, `_lag_corr` | **Done** plumbing (`λ_perim` still applied in `_edge_weight` until tuning) | `code/notebooks/orchestrator/causality_registry.py` |
+| 4 | [Causality matrix registry](#34-causality-matrix-registry) | causal knowledge scattered across `_pair_compatible`, `λ_perim`, `rate_trigger_kappa`, `_lag_corr` | **Done** plumbing (`λ_perim` still applied in `_edge_weight` until tuning) | `code/rca/engine/orchestrator/causality_registry.py` |
 | 5 | [Resource Service archetypes](#35-resource-service-archetypes) | `pg`/`redis`/`topic` services have no Operations; `caller_op.RED × svc.USE` needs explicit handling (`database-*`) | **Done** | registry rows with `dst_archetype_class = resource_service` |
 | 6 | [Depth-bias tiebreak](#36-depth-bias-tiebreak) | loud error-emitting caller outranks the failed dependency (`arango c1s/c2s`, `pg c2s`) | **Done** seed `τ = 0.85` | `_apply_depth_bias` |
 | 7 | [Workload-saturation inference](#37-workload-saturation-inference) | overload root whose only signal is a rate spike is removed by R1 and sinks to the score floor (`Jaeger API c2s`) | **Done** | `_infer_workload_saturation` |
@@ -48,7 +48,7 @@ Statuses: **Done** — code shipped, notebook section in place, regression verif
 | 10 | [Root-aware multi-story selection](#310-root-aware-multi-story-selection) | the Story whose seed is the root signal may not be picked as primary (`pg c1s`) | **Not started** | -- |
 | 11 | [BARO nonparametric robust scorer](#311-baro-nonparametric-robust-scorer) | severity knee `1−exp(−ratio/3)`, `ANOM_FLOOR`, `_USE_SIGNIFICANCE`, `Z_THRESH` are hand-tuned | **Not started** | -- |
 | 12 | [Auto-calibrate Story-clustering knobs](#312-auto-calibrate-story-clustering-knobs) | `THETA`, `TAU`, `W_*`, `N_MIN` hand-set on two datasets | **Not started** | -- |
-| 13 | [Avg@5 cross-dataset generalisation gate](#313-avg5-cross-dataset-generalisation-gate) | changes accepted per-dataset, not corpus-wide | **Partial** — regression suite exists; Avg@5 gate not enforced as accept/reject | `code/notebooks/execution/regression-test.py` |
+| 13 | [Avg@5 cross-dataset generalisation gate](#313-avg5-cross-dataset-generalisation-gate) | changes accepted per-dataset, not corpus-wide | **Partial** — regression suite exists; Avg@5 gate not enforced as accept/reject | `code/rca/engine/execution/regression-test.py` |
 
 ## 2. Processing Stories with a Graph Algorithm (extended)
 
@@ -392,7 +392,7 @@ flowchart LR
 
 ## 4. Dataset coverage and regression baseline
 
-Suite: [code/notebooks/execution/regression-test.py](../../code/notebooks/execution/regression-test.py). Corpus: [code/notebooks/execution/datasets.yaml](../../code/notebooks/execution/datasets.yaml).
+Suite: [code/rca/engine/execution/regression-test.py](../../code/rca/engine/execution/regression-test.py). Corpus: [code/rca/engine/execution/datasets.yaml](../../code/rca/engine/execution/datasets.yaml).
 
 ### 4.1 Coverage
 
@@ -442,4 +442,4 @@ Suite: [code/notebooks/execution/regression-test.py](../../code/notebooks/execut
 2. **`γ ∈ [0, 1]` ceiling.** The registry attenuates only. If [§3.12](#312-auto-calibrate-story-clustering-knobs) sensitivity shows a case needs `cpu → latency` amplified beyond what [§3.3](#33-rate-as-trigger-r1--workload-residualization) + condition gates deliver, the schema widens to `γ ∈ [0, K_max]` — at that point, not now.
 3. **[§3.4](#34-causality-matrix-registry) conditions** (`use_leads_red`, `availability_partial`, `callee_timeout`). Currently named but not evaluated by the registry; the existing lag-aware machinery in `containment_corr_boost_with_trace` keeps doing the leadership check. Unify with [§3.4](#34-causality-matrix-registry) in a later pass.
 4. **[§3.8](#38-ground-truth-operation_id-granularity) matcher relaxation.** A general `operation_id` prefix matcher would close the granularity gap uniformly; current fix is per-dataset config.
-5. **Notebook synchronisation.** Each shipped change has a section in [rca-notebook.ipynb](../../code/notebooks/rca-notebook.ipynb) (B.0 [§3.2](#32-down-service-operation-inheritance), B.0a [§3.3](#33-rate-as-trigger-r1--workload-residualization), B.0b [§3.6](#36-depth-bias-tiebreak), B.0c [§3.7](#37-workload-saturation-inference), B.0d [§3.4](#34-causality-matrix-registry)). Add a section alongside any future shipped change.
+5. **Notebook synchronisation.** Each shipped change has a section in [rca-notebook.ipynb](../../code/rca/notebooks/rca-notebook.ipynb) (B.0 [§3.2](#32-down-service-operation-inheritance), B.0a [§3.3](#33-rate-as-trigger-r1--workload-residualization), B.0b [§3.6](#36-depth-bias-tiebreak), B.0c [§3.7](#37-workload-saturation-inference), B.0d [§3.4](#34-causality-matrix-registry)). Add a section alongside any future shipped change.

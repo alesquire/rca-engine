@@ -7,7 +7,7 @@
 ### Step description
 Make a list of candidates best - OpenSource and private RCA/APM/Observability tools that could be used as source/reference.  Use [first-blueprint.md](../docs/external-documents/first-blueprint.md) as sample. In the end of the file there should be an evaluation table. We'll discuss the table and choose 7 candidates that will continue the contest. 
 Thw following aspects should be covered:
-* candidates should fit all or at least 1/3 of functional requirements and scenarios mentioned in [requirements.md](../requirements.md)
+* candidates should fit all or at least 1/3 of functional requirements and scenarios mentioned in [requirements.md](../docs/requirements.md)
 * Every candidate should have a description in a dedicated chapter, and also it should be placed to evaluation table
 
 ### Step deliverables

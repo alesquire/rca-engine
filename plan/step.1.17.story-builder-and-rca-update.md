@@ -95,7 +95,7 @@ Operation itself doesn't know about BT, but RED metrics will be created for ever
 ##### Change 4. Test application model
 Earlier we have used two applications as an example: 
 1. OpenTelemetry AstroShop
-2. `test_app` application from [requirements.md](../requirements.md)
+2. `test_app` application from [requirements.md](../docs/requirements.md)
 
 AstroShop should no longer be used. Instead, we should use sample RCA applications from RCAEval framework. See [rcaeval.md](../docs/analysis/rcaeval/rcaeval.md) paragraph `1.3 Пример: Online Boutique`. This sample should be used for the reason RCAEval contains test telemetry data that could be referred to. Earlier we have prepared [Quick Start](../README.md#quick-start) that describes how to install and use RCAEval
 

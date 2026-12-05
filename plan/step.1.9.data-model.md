@@ -1,5 +1,5 @@
 ### Step input
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 * [data-model.md](../docs/observability-catalog/data-model/data-model.md) - manually provided recommenced data structure
 * [business transactions.md](../docs/analysis/business-transactions.md) - business transactions description
 * [third-party-tools-analysis](../docs/observability-catalog/third-party-tools-analysis) - folder with previous research on topology stores 

@@ -143,7 +143,7 @@ So you can think of the Watchdog GCN as an advanced, learned graph‑based scori
 
 [^1_5]: ../../analysis/selected-candidates.md
 
-[^1_6]: ../../../requirements.md
+[^1_6]: ../../requirements.md
 
 
 ---

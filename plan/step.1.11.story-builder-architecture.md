@@ -1,7 +1,7 @@
 ### Step input
 * [architecture.md](../docs/architecture/architecture.md)
 * [rca-design.md](../docs/root-cause-analysis/rca-design.md)
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 
 ### Overview
 Goal of this step is to perform a design of Story Builder architecture component. This component is described on high level in [architecture.md](../docs/architecture/architecture.md). We should prepare design in document [story-builder.md](../docs/architecture/story-builder.md).

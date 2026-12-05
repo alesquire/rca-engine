@@ -1,6 +1,6 @@
 ### Step input
 * [table-of-contents.md](../table-of-contents.md)
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 * [README.md](../docs/architecture/README.md)
 
 ### Step Description

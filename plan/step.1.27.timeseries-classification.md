@@ -25,7 +25,7 @@ The following should be performed:
 1. analyze the provided timeseries and their categorization I made manually
 2. propose mathematical methods how this categorization should be achieved. Do a research-which methods are in use. May be- frequency (Fourier) analysis is useful here. prepare an article [categorization.md](../docs/analysis/anomaly-detection/categorization.md) and explain principles and attributes - how timeseries are categorized and how quality should be calculated
 3. check that my classification is correct, may be you see more categories here, or may be some categories should be merged instead
-4. implement a notebook and class in folder [notebooks](../code/notebooks), that will perform a pre-train operation. all logic should be in class. notebook should only explain the and visualize the result. It should take provided timeseries and evaluate some parameters that will later be used for classification. result of pre-training should be stored to `pretrain.yaml`
+4. implement a notebook and class in folder [notebooks](../code/anomaly-detection/notebooks/), that will perform a pre-train operation. all logic should be in class. notebook should only explain the and visualize the result. It should take provided timeseries and evaluate some parameters that will later be used for classification. result of pre-training should be stored to `pretrain.yaml`
 5. implement a notebook and class that will take a folder with an arbitrary timeseries and do a categorization. It should be a `categorization.csv` file that will have the following columns:
 * file_name
 * category factor for each category

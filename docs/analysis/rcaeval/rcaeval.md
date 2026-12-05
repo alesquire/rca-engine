@@ -14,16 +14,16 @@ This case study has four substeps (see [step.1.16](../../../plan/step.1.16.rcaev
 
 ## 1. Setup status
 
-**Setup:** [setup.sh](../../../setup.sh) clones RCAEval into `dependencies/rcaeval/` and provisions the `.venv/` and `dependencies/env-rcd/` environments.
+**Setup:** [setup.sh --rcaeval](../../../setup.sh) clones RCAEval into `dependencies/rcaeval/` and provisions the `.venv/` and `dependencies/env-rcd/` environments.
 
 **Two environments by upstream design.** RCAEval keeps its DEFAULT methods (Python 3.12) and its RCD/HT methods (Python 3.8) in separate venvs because their dependency sets conflict ([RCAEval/docs/SETUP.md](../../../dependencies/rcaeval/docs/SETUP.md) — available after the default setup mode clones upstream).
 
 | Mode | Setup script | Python | Host | RCAEval methods covered |
 |---|---|---|---|---|
-| DEFAULT | [`bash setup.sh`](../../../setup.sh) | 3.12 | Windows Git Bash | BARO, MMBaro, the PC/FCI/GES/LiNGAM/Granger/cMLP/NOTEARS × {PageRank, RandomWalk} grid, CIRCA, CausalRCA, MicroCause, CloudRanger, EasyRCA, MSCRED, TraceRCA, MicroRank, RUN, TORAI, N-Sigma, Dummy |
+| DEFAULT | [`bash setup.sh --rcaeval`](../../../setup.sh) | 3.12 | Windows Git Bash | BARO, MMBaro, the PC/FCI/GES/LiNGAM/Granger/cMLP/NOTEARS × {PageRank, RandomWalk} grid, CIRCA, CausalRCA, MicroCause, CloudRanger, EasyRCA, MSCRED, TraceRCA, MicroRank, RUN, TORAI, N-Sigma, Dummy |
 | RCD     | [`bash setup.sh --rcd-mode`](../../../setup.sh)         | 3.8  | Linux / WSL      | RCD, HT, ε-Diagnosis, MMRCD, TORAI |
 
-Setup registers the `apm-research` and `apm-rcd` Jupyter kernels for the two environments. After default setup, open the upstream notebooks [multi-source-rca-demo.ipynb](../../../dependencies/rcaeval/docs/multi-source-rca-demo.ipynb) and [code-level-rca.ipynb](../../../dependencies/rcaeval/docs/code-level-rca.ipynb) in IDEA or follow the [browser instructions](../../../code/notebooks/README.md#option-b--browser).
+Setup registers the `apm-research` and `apm-rcd` Jupyter kernels for the two environments. After default setup, open the upstream notebooks [multi-source-rca-demo.ipynb](../../../dependencies/rcaeval/docs/multi-source-rca-demo.ipynb) and [code-level-rca.ipynb](../../../dependencies/rcaeval/docs/code-level-rca.ipynb) in your IDE and select the `apm-research` kernel.
 
 ### 1.1 Why upstream `pip install -e ".[default]"` fails on Windows + Python 3.12
 
@@ -178,7 +178,7 @@ Source: [RCAEval README §Available Datasets](https://github.com/phamquiluan/RCA
 
 1. **Uniform interface.** Every `e2e.*` function takes `(data: DataFrame, inject_time, dataset, ...)` and returns `{adj, node_names, ranks}`. That contract is what makes the framework pluggable.
 2. **Preprocessing is centralised.** `io/time_series.preprocess` does column dropping, NaN handling, normalisation — not inside each method. This simplifies benchmarking.
-3. **Two Python environments.** `py3.12` for most methods (provisioned by [`bash setup.sh`](../../../setup.sh)); `py3.8` for RCD/HT/mmRCD/ε-Diagnosis (provisioned by [`bash setup.sh --rcd-mode`](../../../setup.sh)) because of `causal-learn` vs. `rcd` dependency conflicts. TORAI runs in both.
+3. **Two Python environments.** `py3.12` for most methods (provisioned by [`bash setup.sh --rcaeval`](../../../setup.sh)); `py3.8` for RCD/HT/mmRCD/ε-Diagnosis (provisioned by [`bash setup.sh --rcd-mode`](../../../setup.sh)) because of `causal-learn` vs. `rcd` dependency conflicts. TORAI runs in both.
 4. **Evaluator.** `benchmark/evaluation.Evaluator` computes Top-K accuracy, Avg@5 and NDCG@5 given `(ranks, ground_truth_service, ground_truth_metric)`.
 5. **Graph-based and graph-free methods share the same benchmark.** This lets us directly compare causal-graph RCA against simple statistical approaches like BARO.
 

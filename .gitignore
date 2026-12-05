@@ -1,9 +1,10 @@
 .idea
 .venv
+.venv-rca
 __pycache__/
 *.pyc
 /dependencies
-/code/notebooks/.ipynb_checkpoints
+.ipynb_checkpoints/
 
 /rca-engine.iml
 /.claude/memory/

@@ -29,7 +29,7 @@
 <li>Собрали корпус типовых метрик RED и USE из <a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/rcaeval/operation-level-data.md#1-datasets-with-pre-extracted-operation-level-timeseries">тестовых сценариев RCAEval</a>.</li>
 <li>Просмотрели графики метрик и <a href="https://github.com/alesquire/rca-engine/blob/main/plan/step.1.27.timeseries-classification.md#step-description">вручную разметили пять классов</a>.</li>
 <li>Извлекли признаки формы. Каждый ряд даёт набор характеристик:  <a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/categorization.md#32-how-the-fourier-spectrum-drives-the-decision">спектр Фурье</a> даёт периодичность, а автокорреляция, доля нулей и изменения уровня помогают различать сезонность, шум и ступени.</li>
-<li>Обучили <a href="https://github.com/alesquire/rca-engine/blob/main/code/notebooks/classification/pretrain.ipynb">многоклассовую логистическую регрессию</a> на размеченных примерах, чтобы выбирать правило по классу нового ряда.</li>
+<li>Обучили <a href="https://github.com/alesquire/rca-engine/blob/main/code/anomaly-detection/notebooks/pretrain.ipynb">многоклассовую логистическую регрессию</a> на размеченных примерах, чтобы выбирать правило по классу нового ряда.</li>
 <li>Проверили качество классификации на тестовом корпусе.</li>
 </ol>
 <table>
@@ -82,7 +82,7 @@
 <li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/images/category-waveforms.png">Графики пяти классов</a></li>
 <li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/images/category-periodograms.png">Периодограммы классов</a></li>
 <li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/categorization.md">Методика классификации</a></li>
-<li><a href="https://github.com/alesquire/rca-engine/blob/main/code/notebooks/classification/categorize.ipynb">Ноутбук классификации</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/code/anomaly-detection/notebooks/categorize.ipynb">Ноутбук классификации</a></li>
 </ul>
 </div>
 </div>

@@ -225,7 +225,7 @@ The fault is at the metric level: **`error` fires on S1, S2, S3** (★). S4's `e
 
 ### 2.2 The PPR graph — what the ant actually walks
 
-Personalized PageRank doesn't walk the four-layer view. It walks a **reduction** of it built by [`utils/ppr_graph.py`](../../code/notebooks/utils/ppr_graph.py)`build_ppr_graph`:
+Personalized PageRank doesn't walk the four-layer view. It walks a **reduction** of it built by [`utils/ppr_graph.py`](../../code/rca/engine/utils/ppr_graph.py)`build_ppr_graph`:
 
 * Nodes = the **metric-bearing entities** of the Story's `incident_subgraph` plus the **services** that own them, mapped to KMR `entity_id` (or, for BT-scoped steps, to `step_id`).
 * For BT-scoped Stories, **steps supersede their operations** — the step is the per-BT instance that actually carries the column, so the operation node is dropped to avoid double-counting.
