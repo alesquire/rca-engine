@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Типовая архитектура RCA · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="09-context.html">← Предыдущий</a>
+    <a rel="next" href="11-development-workflow.html">Следующий →</a>
+    <span class="slide-count">11 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="industry-architecture">
+<header class="section-head"><span class="num">10</span>
+<h2>Типовая архитектура RCA</h2>
+</header>
+<div class="industry-comparison">
+<figure class="diagram"><img src="industry-rca-architecture.drawio.png" alt="Типовая архитектура RCA: 10 блоков и 13 направленных связей"></figure>
+
+<div class="industry-matrix">
+<div class="industry-boundary"><p><strong>Блоки 1–4 — внешние.</strong> RCA получает готовые метрики и топологию.</p>
+</div>
+<div class="industry-matrix-scroll">
+<table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Источник реализации</th>
+<th>Почему выбран</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Сбор телеметрии</td>
+<td><a href="https://opentelemetry.io/docs/collector/">OpenTelemetry Collector</a></td>
+<td>Собирает и передаёт метрики, трассы и логи.</td>
+</tr>
+<tr>
+<td>2. Хранение телеметрии</td>
+<td><a href="https://docs.victoriametrics.com/victoriametrics/">VictoriaMetrics</a></td>
+<td>Хранит ряды метрик и выдаёт данные за окно инцидента.</td>
+</tr>
+<tr>
+<td>3. Обнаружение топологии</td>
+<td><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/connector/servicegraphconnector">OpenTelemetry Service Graph Connector</a></td>
+<td>Выявляет зависимости сервисов по парам спанов.</td>
+</tr>
+<tr>
+<td>4. Хранение топологии</td>
+<td><a href="https://docs.arangodb.com/stable/graphs/">ArangoDB</a> или <a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md#7-tool-block-mapping">PostgreSQL + NetworkX</a></td>
+<td>Хранит сущности и связи для обхода графа.</td>
+</tr>
+<tr>
+<td>5. Обучение профиля</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/anomaly-detection/anomaly-detection.md#2-holt-winters">statsmodels</a></td>
+<td>Holt-Winters и SARIMA строят профиль по истории метрик.</td>
+</tr>
+<tr>
+<td>6. Детекция аномалий</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/orchestrator/rca_orchestrator.py#L161">Пороговый детектор RCA</a></td>
+<td>Превращает превышение порога в событие аномалии.</td>
+</tr>
+<tr>
+<td>7. Корреляция аномалий</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md#53-story-builder">Story Builder + NetworkX</a></td>
+<td>Группирует события по времени, топологии и бизнес-транзакции.</td>
+</tr>
+<tr>
+<td>8. Анализ первопричин</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/orchestrator/rca_orchestrator.py#L1200">NetworkX + NumPy</a></td>
+<td>Personalized PageRank оценивает узлы графа инцидента.</td>
+</tr>
+<tr>
+<td>9. Оценка и ранжирование</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/orchestrator/rca_orchestrator.py#L1287">Модуль вердикта RCA</a></td>
+<td>Формирует ранжированный список гипотез с оценками.</td>
+</tr>
+<tr>
+<td>10. Вывод и отчётность</td>
+<td><a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/dto/story.py">Verdict + PyYAML</a></td>
+<td>Сохраняет вердикт и контекст инцидента в YAML.</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/analysis/generic-rca-architecture.md">Исходная схема и полная матрица решений</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/architecture/architecture.md#7-tool-block-mapping">Привязка инструментов к блокам архитектуры</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

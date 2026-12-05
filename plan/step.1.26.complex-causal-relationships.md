@@ -31,7 +31,7 @@ First, not all the metrics could be RC. Moreover - we should split metrics onto 
 
 When doing an RCA, we should treat metrics in terms of these three categories and return them in the Verdict.
 
-During our investigation, we should use [regression-test.py](../code/notebooks/execution/regression-test.py) with the following samples:
+During our investigation, we should use [regression-test.py](../code/rca/engine/execution/regression-test.py) with the following samples:
 * [basic-errors](../data/sample-data/basic-errors)
 * [basic-latency](../data/sample-data/basic-latency)
 * [basic-outage](../data/sample-data/basic-outage)
@@ -87,6 +87,6 @@ We should define a set of additional datasets that will make an emphasis on ment
 
 #### Substep 3. Implementation
 Implementation should be done to both:
-* [rca-notebook.ipynb](../code/notebooks/rca-notebook.ipynb) - here we should provide an explanation to every design statement we make and visualize exact decision made
-* [rca_orchestrator.py](../code/notebooks/orchestrator/rca_orchestrator.py) - algorithms implementation should be here. Extract specific code to different class if needed to keep more consistent code.
+* [rca-notebook.ipynb](../code/rca/notebooks/rca-notebook.ipynb) - here we should provide an explanation to every design statement we make and visualize exact decision made
+* [rca_orchestrator.py](../code/rca/engine/orchestrator/rca_orchestrator.py) - algorithms implementation should be here. Extract specific code to different class if needed to keep more consistent code.
 

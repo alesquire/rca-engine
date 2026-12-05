@@ -1,0 +1,21 @@
+@startuml
+hide empty members
+
+class Service
+class Operation
+class BusinessTransaction
+class TransactionStep
+
+Service "1" *-- "0..*" Operation : operations
+Operation --> Operation : calls
+Operation --> Service : calls [target has no operations]
+BusinessTransaction "1" *-- "1..*" TransactionStep : root_steps / steps
+TransactionStep --> TransactionStep : parent
+TransactionStep --> "0..1" Operation : targets
+TransactionStep --> "0..1" Service : targets [target has no operations]
+
+note bottom of TransactionStep
+  Exactly one target per step.
+  A step targeting a Service has no children.
+end note
+@enduml

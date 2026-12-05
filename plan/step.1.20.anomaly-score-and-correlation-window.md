@@ -138,7 +138,7 @@ The PPR verdict on the test_app fixture is the regression gate: if the top-ranke
 - [Done] Substep 2 — unified BT/non-BT PPR graph + correlation window
 
 ### Substep 2 — outcomes
-- New module [code/notebooks/utils/ppr_graph.py](../code/notebooks/utils/ppr_graph.py): `build_ppr_graph(incident_subgraph, topology_bt)` projects the incident subgraph onto KMR-entity-id space (step_id for BT, operation/service id otherwise), every edge tagged `rel ∈ {call, containment}`. An operation superseded by a step is dropped (scope-agnostic: non-BT subgraphs have no step nodes, so the operation/service graph is reproduced unchanged). `MetricKeyTopology` adapter lets `Verdict.from_ppr` roll step perimeters up to their Service.
+- New module [code/rca/engine/utils/ppr_graph.py](../code/rca/engine/utils/ppr_graph.py): `build_ppr_graph(incident_subgraph, topology_bt)` projects the incident subgraph onto KMR-entity-id space (step_id for BT, operation/service id otherwise), every edge tagged `rel ∈ {call, containment}`. An operation superseded by a step is dropped (scope-agnostic: non-BT subgraphs have no step nodes, so the operation/service graph is reproduced unchanged). `MetricKeyTopology` adapter lets `Verdict.from_ppr` roll step perimeters up to their Service.
 - Cell 25 rewritten: `GS = build_ppr_graph(...)`; `edge_kind` reads the `rel` attr; correlation window is the **arrival→now** window `[min(anomaly.timestamp), cfg.sample_interval.end_time]` (candidate C); added `N_MIN = 10` with anomaly-only fallback when `len(WIN) < N_MIN`.
 - Cell 31 passes `MetricKeyTopology(topology_bt)` to `Verdict.from_ppr` (one-line; identical behaviour for non-BT).
 - Fixed a pre-existing bug in cell 7's compute branch: `m.id` → `m.metric_id` (5 sites). It broke every `external_anomalies: false` dataset; required for the non-BT path to be first-class.
@@ -157,7 +157,7 @@ The PPR verdict on the test_app fixture is the regression gate: if the top-ranke
 
 There is no "operation-id-keyed" alternative convention for BT metrics — a BT-scoped metric is always keyed by its step. `build_ppr_graph` is aligned with this: BT step nodes are keyed by the `step_id` attribute, which equals `KMR.entity_id` in conformant data (both encodings above pass).
 
-**Resolved — `sample-data-bt` regenerated to the step-keyed contract.** That 1.19 fixture had set `KMR.entity_id` (and `anomaly_events[].entity_id`) to the *operation* id for BT-scoped metrics, violating the contract. The committed generator `code/notebooks/utils/build-sample-data-bt.py` is **dead code** — it targets a long-superseded DTO API (`MetricDefinition(id=…)`, `.timeseries_filename()`, `Step(id=…)`, `BusinessTransaction(root_step_id=…)`) and cannot run; reviving it is a full rewrite, out of substep-2 scope. Instead the dataset was regenerated surgically to the contract: for every BT-scoped row/event (`business_transaction_id`/`bt_id` present) `entity_id` is set to `step_id` (entity_type stays `operation`, matching the conformant test_app encoding). 101/123 KMR rows and 17/18 anomaly events rewritten; the 22 USE rows / 1 USE event untouched.
+**Resolved — `sample-data-bt` regenerated to the step-keyed contract.** That 1.19 fixture had set `KMR.entity_id` (and `anomaly_events[].entity_id`) to the *operation* id for BT-scoped metrics, violating the contract. The committed generator `code/rca/engine/utils/build-sample-data-bt.py` is **dead code** — it targets a long-superseded DTO API (`MetricDefinition(id=…)`, `.timeseries_filename()`, `Step(id=…)`, `BusinessTransaction(root_step_id=…)`) and cannot run; reviving it is a full rewrite, out of substep-2 scope. Instead the dataset was regenerated surgically to the contract: for every BT-scoped row/event (`business_transaction_id`/`bt_id` present) `entity_id` is set to `step_id` (entity_type stays `operation`, matching the conformant test_app encoding). 101/123 KMR rows and 17/18 anomaly events rewritten; the 22 USE rows / 1 USE event untouched.
 
 Verification (headless, regenerated fixture): `47/47` nonzero-weight edges (was `0/47`), root cause **cartservice, cpu, π_perim=0.187** — same verdict as step 1.19, sharper signal under the step-keyed graph + arrival→now window.
 
@@ -207,7 +207,7 @@ So in BT-scoped data the **Step is the metric-bearing entity** (consistent with 
 **Why downstream needs no change.** `cols_of`, `anomaly_score`, cell 33's `representative_col`/`col_to_entity`, and `Verdict.from_ppr` already key strictly by KMR `entity_id`. Once GS node ids *are* KMR `entity_id`s, those lookups resolve in both modes with no edit. Only cell 25's graph block and `edge_kind` change (the latter reads the GS edge `rel` attr instead of `topology.containment_edges()`).
 
 ### Substep 2 — implementation plan
-1. New module `code/notebooks/utils/ppr_graph.py`: `build_ppr_graph(incident_subgraph, topology_bt) -> nx.DiGraph` per the table above; unit-safe (pure, no notebook globals). `git add` on creation.
+1. New module `code/rca/engine/utils/ppr_graph.py`: `build_ppr_graph(incident_subgraph, topology_bt) -> nx.DiGraph` per the table above; unit-safe (pure, no notebook globals). `git add` on creation.
 2. Cell 25: replace the `_SCAFFOLD`/`GS = subgraph(...)` block with `GS = build_ppr_graph(STORY.incident_subgraph, topology_bt)`. Replace `_containment_set`/`edge_kind` with `edge_kind(u,v) = GS.edges[u,v].get('rel','call')`.
 3. Cell 25 correlation window (the original substep-2 change): `t_start_corr = min(a.timestamp for a in STORY.anomalies)`, `t_now = cfg.sample_interval.end_time`, `WIN = data[(time>=t_start_corr)&(time<=t_now)]`. `PRE_WIN`/`POST_WIN` no longer consumed here.
 4. Add `N_MIN = 10`; in `correlation`, when `len(WIN) < N_MIN` return `1.0` (correlation neutralised) and warn once per run. Summary table prints `n=len(WIN)` and flags fallback rows.
@@ -219,7 +219,7 @@ So in BT-scoped data the **Step is the metric-bearing entity** (consistent with 
 **Cross-check status**: Substep 1 (probes) unaffected — `probes` is keyed by `metric_id`, consistent across KMR and probe files in both modes.
 
 ### Substep 1 — outcomes
-- New DTO module [code/notebooks/dto/probes.py](../code/notebooks/dto/probes.py): `load_probes(probes_dir, kmr)` (external) and `compute_probes(data, kmr, baseline_until)` (fallback) both return a `time`-indexed DataFrame with one column per `metric_id`.
+- New DTO module [code/rca/engine/dto/probes.py](../code/rca/engine/dto/probes.py): `load_probes(probes_dir, kmr)` (external) and `compute_probes(data, kmr, baseline_until)` (fallback) both return a `time`-indexed DataFrame with one column per `metric_id`.
 - [code/notebooks/rca-case-study-bt.ipynb](../obsolete/rca-case-study-bt.ipynb) cell 5 now dispatches on `cfg.external_anomalies` and exposes `probes` for downstream cells. Cell 9 ("3.1 Anomaly arrival timeline") reads `probes[e.metric_id]` directly — the inline `1 − exp(−ratio/3)` re-derivation is gone.
 - [sample-data/sample-data-bt/probes/](../data/sample-data/sample-data-bt/probes) materialised (123 files) so the BT fixture honours its `external_anomalies: true` flag end-to-end.
 - Verified on three fixtures (headless run, cells 0–9):

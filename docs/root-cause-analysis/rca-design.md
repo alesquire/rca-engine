@@ -173,7 +173,7 @@ The RCA pipeline operates on a single directed graph that unifies four entity ti
 
 ### Entity tiers
 
-DTOs in [data-model.md](../observability-catalog/data-model/data-model.md); reference implementation in [topology.py](../../code/notebooks/dto/topology.py).
+DTOs in [data-model.md](../observability-catalog/data-model/data-model.md); reference implementation in [topology.py](../../code/rca/engine/dto/topology.py).
 
 | Tier | Entity | Carries metrics? | Role |
 |---|---|---|---|

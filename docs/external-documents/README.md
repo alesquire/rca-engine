@@ -14,4 +14,4 @@ This folder contains **raw imported material**: vendor documents, research paper
 * [first-blueprint.md](first-blueprint.md) — early technical blueprint for an open-source RCA system (PoC foundation proposal).
 
 ### Working notes (dialog exports, not reference)
-* [graph-and-causal-work-materials/](graph-and-causal-work-materials/) — numbered dialog exports (1–6) exploring graph vs causal RCA with events, starting points, and worked examples. Superseded by [root-cause-analysis/rca-design.md](../root-cause-analysis/rca-design.md) and the [code/notebooks/](../../code/notebooks/) case studies.
+* [graph-and-causal-work-materials/](graph-and-causal-work-materials/) — numbered dialog exports (1–6) exploring graph vs causal RCA with events, starting points, and worked examples. Superseded by [root-cause-analysis/rca-design.md](../root-cause-analysis/rca-design.md) and the [code/rca/notebooks/](../../code/rca/notebooks/) case studies.

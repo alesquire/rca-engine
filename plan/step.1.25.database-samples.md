@@ -91,10 +91,10 @@ The following datasets should be added:
 
 #### Substep 3. Auto-tune pipeline
 Now we have enough pipelines to start algorithms fine-tuning. We should implement test and verify cycle:
-1. Prepare a list of datasets that should be calculated and store it in a dedicated YAML file near [dataset_calculator.py](../code/notebooks/orchestrator/dataset_calculator.py). The initial list is 
+1. Prepare a list of datasets that should be calculated and store it in a dedicated YAML file near [dataset_calculator.py](../code/rca/engine/orchestrator/dataset_calculator.py). The initial list is
   [basic-errors](../data/sample-data/basic-errors), [basic-latency](../data/sample-data/basic-latency), [basic-outage](../data/sample-data/basic-outage), [database-dbB-down](../data/sample-data/database-dbB-down), [database-insert-errors](../data/sample-data/database-insert-errors), [database-overload](../data/sample-data/database-overload), [sample-data-bt](../data/sample-data/sample-data-bt)
 2. Prepare a test that will calculate all datasets in the list and compares predicted value with a target one
-3. Prepare and implement a set of additional quality checks. Test should call [dataset_calculator.py](../code/notebooks/orchestrator/dataset_calculator.py). For example :
+3. Prepare and implement a set of additional quality checks. Test should call [dataset_calculator.py](../code/rca/engine/orchestrator/dataset_calculator.py). For example :
 * there are no uncorrelated edges. all edges in topology have correlation and weight
 * design some other sanity checks
 4. Found problems should be prepared as a list. After test run and problems capturing, you should start an investigation cycle and propose the solution how to solve found issues and discrepancy between expected and predicted RC
@@ -149,11 +149,11 @@ D6 (`entity_type = service`, `operation_kind`/`bt`/`step` null,
 
 | metric_type | enum status | family | Role added vs. caller RED |
 |---|---|---|---|
-| `cpu` | exists ([kmr.py](../code/notebooks/dto/kmr.py)) | USE | resource utilization (overload dataset) |
+| `cpu` | exists ([kmr.py](../code/rca/engine/dto/kmr.py)) | USE | resource utilization (overload dataset) |
 | `availability` | exists | AVAILABILITY | up/down anchor (dbB-down dataset) |
 | `saturation` | exists | USE | **carries connection saturation $s$** (locked) — the leading signal for pool exhaustion; no new enum member needed |
 
-The existing `saturation` enum member ([kmr.py:74](../code/notebooks/dto/kmr.py))
+The existing `saturation` enum member ([kmr.py:74](../code/rca/engine/dto/kmr.py))
 holds connection saturation $s$, so the **only change** the pg datasets need
 beyond D6 is to *populate* `saturation` on the DB Service — no new `MetricType`.
 `mem`, cache-hit, lock-wait, temp-spill, deadlocks and rollback are documented
@@ -210,10 +210,10 @@ The following decisions were locked during the design discussion before any data
   - Lag handling: same as containment — dst USE leads src RED, `use_lead_max_lag` / `use_lead_min_samples` / `use_lead_min_corr` reused.
   - `λ_factor = λ_perim` (default 3.0) when the USE-leads-RED pattern fires; `1.0` otherwise.
 - Predicate used by the algorithm: `archetype_has_no_operations(dst.archetype)`. Implementation will derive this from topology, not from a hard-coded archetype list.
-- Note: today's `_tier` ([rca_orchestrator.py:309](../code/notebooks/orchestrator/rca_orchestrator.py)) tags any service-attached metric as `USE` tier regardless of `MetricFamily`, so `MetricFamily.AVAILABILITY` metrics (`availability`, `restarts`) participate in the boost gate identically to `MetricFamily.USE` metrics (`cpu`, `mem`, `saturation`).
+- Note: today's `_tier` ([rca_orchestrator.py:309](../code/rca/engine/orchestrator/rca_orchestrator.py)) tags any service-attached metric as `USE` tier regardless of `MetricFamily`, so `MetricFamily.AVAILABILITY` metrics (`availability`, `restarts`) participate in the boost gate identically to `MetricFamily.USE` metrics (`cpu`, `mem`, `saturation`).
 
 #### D6. DB metric vocabulary
-- Reuse existing enum members from [kmr.py](../code/notebooks/dto/kmr.py):
+- Reuse existing enum members from [kmr.py](../code/rca/engine/dto/kmr.py):
   - `MetricType.AVAILABILITY` (family = `AVAILABILITY`) — 0 = down, 1 = up.
   - `MetricType.CPU` (family = `USE`) — value range **0..1 fraction** (not 0..100 %).
   - `MetricType.SATURATION` (family = `USE`) — **connection-pool saturation** `numbackends / max_connections`, range **0..1 fraction** (added substep 4, user 2026-05-29). `mem`/cache-hit excluded from the PoC pg datasets.

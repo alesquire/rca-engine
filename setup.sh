@@ -3,17 +3,16 @@
 # APM Research Project Setup Script
 # =============================================================================
 # Run from project root:
-#   Windows Git Bash: bash setup.sh
-#   Linux/WSL: bash setup.sh --rcd-mode (for RCD/HT/E-Diagnosis methods)
+#   bash setup.sh             # RCA and anomaly detection (Python 3.12)
+#   bash setup.sh --rcaeval   # Legacy RCAEval research environment
+#   bash setup.sh --rcd-mode  # Legacy RCD/HT/E-Diagnosis environment
 #
-# What it does:
+# What the legacy RCAEval setup does:
 #   1. Creates dependencies/ folder (if not exists)
 #   2. Clones/updates RCAEval repository into dependencies/rcaeval
 #   3. Creates Python 3.12 venv at .venv (reuses if exists)
-#   4. Installs all dependencies for Jupyter + RCAEval + Papermill
 #   5. Registers Jupyter kernel "Python 3.12 (APM Research)"
 #   6. Creates .idea/python.xml for IDEA project-wide interpreter
-#   7. Configures notebooks for Papermill execution
 #
 # RCD Mode (Linux/WSL only):
 #   - Creates Python 3.8 venv at dependencies/env-rcd
@@ -24,6 +23,45 @@
 # Idempotent: safe to re-run anytime to refresh dependencies and kernel.
 # =============================================================================
 set -euo pipefail
+
+# The standalone pipeline uses local datasets and does not import RCAEval.
+if [[ $# -eq 0 ]]; then
+    venv_dir="${VENV_DIR:-.venv-rca}"
+    case "${OSTYPE:-}" in
+        msys*|cygwin*|win32) venv_python="$venv_dir/Scripts/python.exe" ;;
+        *) venv_python="$venv_dir/bin/python" ;;
+    esac
+
+    # A venv copied from a different machine may have a missing base Python.
+    if ! "$venv_python" -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
+        if command -v py >/dev/null && py -3.12 --version >/dev/null 2>&1; then
+            python312=(py -3.12)
+        elif command -v python3.12 >/dev/null; then
+            python312=(python3.12)
+        elif command -v python >/dev/null && python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 12))' 2>/dev/null; then
+            python312=(python)
+        else
+            echo 'Python 3.12 is required. Install it and make it available on PATH.' >&2
+            exit 1
+        fi
+        "${python312[@]}" -m venv "$venv_dir"
+    fi
+
+    "$venv_python" -m pip install \
+        'numpy==1.26.4' 'pandas==2.3.3' 'networkx==3.4.2' 'PyYAML==6.0.3' \
+        'matplotlib==3.10.9' 'notebook==7.4.7' 'ipykernel==6.30.1' \
+        'scipy==1.15.3' 'scikit-learn==1.7.2' 'statsmodels==0.14.5'
+    "$venv_python" -m pip check
+    "$venv_python" -m ipykernel install --sys-prefix --name rca-engine \
+        --display-name 'Python 3.12 (RCA Engine)'
+
+    for dataset in basic-latency basic-outage; do
+        if [[ ! -f "data/sample-data/$dataset/config.yaml" ]]; then
+            "$venv_python" code/rca/engine/utils/gen-basic-datasets.py "$dataset"
+        fi
+    done
+    exit 0
+fi
 
 # --- Configuration ---
 REPO_URL="${REPO_URL:-https://github.com/phamquiluan/RCAEval.git}"
@@ -43,13 +81,16 @@ RCD_KERNEL_DISPLAY="${RCD_KERNEL_DISPLAY:-Python 3.8 (APM RCD)}"
 # Parse arguments
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --rcaeval)
+            shift
+            ;;
         --rcd-mode)
             RCD_MODE="true"
             shift
             ;;
         *)
             echo "Unknown option: $1"
-            echo "Usage: bash setup.sh [--rcd-mode]"
+            echo "Usage: bash setup.sh [--rcaeval | --rcd-mode]"
             echo "  --rcd-mode  Enable RCD mode (Linux/WSL only, Python 3.8)"
             exit 1
             ;;
@@ -202,7 +243,7 @@ log "Installing RCAEval (editable, --no-deps)"
 "$VENV_PY" -m pip install -e "$RCAEval_DIR" --no-deps
 
 log "Installing dependencies (heavy: torch / numba / tigramite — several minutes on first run)"
-"$VENV_PY" -m pip install -r "$RCAEval_DIR/requirements-win.txt" ipykernel papermill
+"$VENV_PY" -m pip install -r "$RCAEval_DIR/requirements-win.txt" ipykernel
 
 log "Installing sknetwork API shim (sitecustomize.py)"
 SITE_PKGS="$VENV_DIR/Lib/site-packages"
@@ -226,115 +267,6 @@ assert hasattr(PageRank, 'fit_transform'), 'sitecustomize alias not active'
 print('imports OK; PageRank.fit_transform alias OK')
 "
 
-log "Verifying papermill installation"
-"$VENV_PY" -m papermill --version
-
-# --- Step 5a: Configure notebooks for Papermill ---
-log "Step 5a: Configuring notebooks for Papermill"
-"$VENV_PY" - <<'PY'
-import json
-from pathlib import Path
-import os
-
-notebooks_dir = Path("code/notebooks")
-project_root = Path.cwd()
-
-# Notebooks that need Papermill configuration
-notebooks = [
-    "rca-case-study-bt.ipynb",
-]
-
-for nb_name in notebooks:
-    nb_path = notebooks_dir / nb_name
-    if not nb_path.exists():
-        print(f"Skipping {nb_name}: not found")
-        continue
-    
-    with open(nb_path, "r", encoding="utf-8") as f:
-        nb = json.load(f)
-    
-    # Check if parameters cell exists
-    has_params = any(
-        cell.get("cell_type") == "code" 
-        and "parameters" in cell.get("metadata", {}).get("tags", [])
-        for cell in nb["cells"]
-    )
-    
-    if has_params:
-        print(f"Notebook {nb_name}: already configured")
-        continue
-    
-    # Add parameters cell at the beginning
-    param_cell = {
-        "cell_type": "code",
-        "id": "parameters-cell",
-        "metadata": {"tags": ["parameters"]},
-        "source": '''# Parameters for Papermill execution
-# Papermill will override DATA_ROOT if passed via -p
-import sys
-from pathlib import Path
-
-# Determine PROJECT_ROOT based on current working directory
-# - Jupyter: cwd ends with /notebooks (user opened notebook from project root)
-# - Papermill: cwd is project root (user runs from project root)
-cwd = Path.cwd()
-if cwd.name == "notebooks":
-    # Jupyter: cwd is project_root/code/notebooks
-    PROJECT_ROOT = cwd.parent.parent
-else:
-    # Papermill or Jupyter run from project root
-    PROJECT_ROOT = cwd
-
-# Add project modules to path
-sys.path.insert(0, str(PROJECT_ROOT / "code" / "notebooks"))
-sys.path.insert(0, str(PROJECT_ROOT / "dependencies" / "rcaeval"))
-
-# DATA_ROOT: None means "use default"
-DATA_ROOT = None
-''',
-        "outputs": [],
-        "execution_count": None
-    }
-    
-    # Add init cell after parameters
-    init_cell = {
-        "cell_type": "code",
-        "id": "init-data-root",
-        "metadata": {},
-        "source": (
-            "# Set DATA_ROOT if not provided by Papermill\n"
-            "if DATA_ROOT is None:\n"
-            "    DATA_ROOT = PROJECT_ROOT / 'sample-data' / 'sample-data-bt'\n"
-            "elif isinstance(DATA_ROOT, str):\n"
-            "    DATA_ROOT = Path(DATA_ROOT)"
-        ),
-        "outputs": [],
-        "execution_count": None
-    }
-    
-    nb["cells"].insert(0, init_cell)
-    nb["cells"].insert(0, param_cell)
-    
-    # Set kernel spec
-    nb["metadata"]["kernelspec"] = {
-        "display_name": "Python (apm-research)",
-        "language": "python",
-        "name": "apm-research"
-    }
-    
-    # Clear execution counts
-    for cell in nb["cells"]:
-        if cell["cell_type"] == "code":
-            cell["execution_count"] = None
-            cell["outputs"] = []
-    
-    with open(nb_path, "w", encoding="utf-8") as f:
-        json.dump(nb, f, ensure_ascii=False)
-    
-    print(f"Configured {nb_name} for Papermill")
-
-print("Notebook configuration complete")
-PY
 
 # --- Step 5: Register Jupyter kernel ---
 log "Step 5: Registering Jupyter kernel"
@@ -453,7 +385,6 @@ DEFAULT MODE (Python 3.12):
   Virtual environment: $VENV_WIN
   Jupyter kernel: $KERNEL_DISPLAY
   RCAEval location: $RCAEval_DIR
-  Papermill: installed
 
 EOF
 
@@ -463,7 +394,6 @@ RCD MODE (Python 3.8, Linux/WSL):
   Virtual environment: $RCD_VENV_DIR
   Jupyter kernel: $RCD_KERNEL_DISPLAY
   Methods enabled: RCD, HT, E-Diagnosis
-  Papermill: install with: $RCD_VENV_DIR/bin/pip install papermill
 
   Note: PyRCA (required for HT and E-Diagnosis) must be installed separately:
     git clone https://github.com/salesforce/PyRCA.git dependencies/pyrca
@@ -480,16 +410,10 @@ Next steps:
    - After restart: Settings -> Project -> Python Interpreter
    - If needed, select: "$KERNEL_DISPLAY" (or "$RCD_KERNEL_DISPLAY" for RCD)
 
-2. Open code/notebooks/rca-notebook.ipynb
-   - Kernel selector -> pick: "$KERNEL_DISPLAY" (or "$RCD_KERNEL_DISPLAY" for RCD)
-   - Run cells
+2. Open the upstream RCAEval notebooks and select the matching research kernel.
 
-3. Run the RCA notebook from the project root using Papermill:
-   .venv/Scripts/python.exe -m papermill code/notebooks/rca-notebook.ipynb output.ipynb -k apm-research
-   See PAPERMILL.md to choose a dataset.
-
-4. Re-run this script anytime to refresh:
-   bash setup.sh              # DEFAULT mode (Python 3.12)
+3. Re-run this script anytime to refresh:
+   bash setup.sh --rcaeval    # RCAEval mode (Python 3.12)
    bash setup.sh --rcd-mode   # RCD mode (Python 3.8, Linux/WSL only)
 
 ============================================================

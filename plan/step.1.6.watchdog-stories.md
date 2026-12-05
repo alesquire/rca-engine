@@ -1,5 +1,5 @@
 ### Step input
-* [requirements.md](../requirements.md)
+* [requirements.md](../docs/requirements.md)
 
 ### Step description
 On this step we should continue working on RCA algorithms. 

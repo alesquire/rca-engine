@@ -2,7 +2,7 @@
 * [rca-case-study-service-only.ipynb](../obsolete/rca-case-study-service-only.ipynb)
 * [rca-design.md](../docs/root-cause-analysis/rca-design.md)
 * [business-transactions.md](../docs/analysis/business-transactions.md) - this design is obsolete. get only the main idea
-* [kmr.py](../code/notebooks/dto/kmr.py) - structure of key-metrics-registry that contains information about metric belonginess to transaction and step
+* [kmr.py](../code/rca/engine/dto/kmr.py) - structure of key-metrics-registry that contains information about metric belonginess to transaction and step
 
 ### Step Description
 Business transactions are the First class passenger in our RCA algorithm. There are Services and Operations, they communicate in terms of Business Transactions and Steps. 

@@ -396,7 +396,7 @@ flowchart LR
 
 1. Seed γ values are starting points, not the design.
 2. Run after D1 + D2 land; both change `pair_correlation` distribution and rule firing pattern.
-3. Corpus: labeled datasets in [datasets.yaml](../../code/notebooks/execution/datasets.yaml) (basic-*, database-*, test_app/*). No secondary corpus.
+3. Corpus: labeled datasets in [datasets.yaml](../../code/rca/engine/execution/datasets.yaml) (basic-*, database-*, test_app/*). No secondary corpus.
 4. Objective: maximise corpus Avg@3, subject to no `Avg@1` regression on currently-passing cases.
 5. Stages:
 
@@ -536,12 +536,12 @@ D5 has no dedicated step. It is a registry-row set riding on the D3 plumbing cha
 2. **D5 vs. existing code.** [contracts/entity-contracts.md troubleshooting.edge_weights](../contracts/entity-contracts.md#troubleshootingedge_weights) already documents resource-Service call edges receiving `λ_perim` with widened RED × USE compatibility. D5 promotes that informal branch to registry rows so the database-* and topic-* samples remain solvable without a hidden code path.
 3. **T1 audit feeds Substep 2.** A rule with zero corpus firing names a missing dataset.
 4. **`γ ∈ [0, 1]` ceiling.** Attenuates only. If T2 sensitivity shows a real case (e.g. Online Boutique cartservice) needs cpu→latency amplified beyond D2 + condition can deliver, schema widens to `γ ∈ [0, K_max]` — in step.1.27, not here.
-5. **Code placement.** `code/notebooks/orchestrator/causality_registry.py` (new). Residualization integrates into the existing pre-correlation path in `rca_orchestrator.py`. Decided in Substep 3.
+5. **Code placement.** `code/rca/engine/orchestrator/causality_registry.py` (new). Residualization integrates into the existing pre-correlation path in `rca_orchestrator.py`. Decided in Substep 3.
 6. **`rc_role` storage.** On `MetricType`, derived once at metric ingestion, surfaced on each `VerdictCandidate`. No per-sample storage.
 
 ## 7. Dataset coverage and current-engine baseline
 
-Suite: [code/notebooks/execution/regression-test.py](../../code/notebooks/execution/regression-test.py). Corpus: [code/notebooks/execution/datasets.yaml](../../code/notebooks/execution/datasets.yaml). Baseline captured 2026-05-31 on the unmodified engine (no D1–D5 implementation yet).
+Suite: [code/rca/engine/execution/regression-test.py](../../code/rca/engine/execution/regression-test.py). Corpus: [code/rca/engine/execution/datasets.yaml](../../code/rca/engine/execution/datasets.yaml). Baseline captured 2026-05-31 on the unmodified engine (no D1–D5 implementation yet).
 
 1. **Roles.**
    1. **demonstrator** — current engine fails the dataset's accuracy check; the failure is the evidence that the D-statement targets a real problem.

@@ -5,7 +5,7 @@ Build an end-to-end solution for a realtime Root Cause Analysis (RCA) system ins
 * [table-of-contents.md](table-of-contents.md) — file/folder index. Read only when access to files is needed.
 * [plan.md](plan/plan.md) — plan and execution rules. Follow them.
 * [glossary.md](glossary.md) — terms and definitions. Add new terms here.
-* [requirements.md](requirements.md) - we should implement them.
+* [requirements.md](docs/requirements.md) - we should implement them.
 
 ## Document rules
 * Architecture as Code: update all affected documents when making design changes. Keep them consistent.

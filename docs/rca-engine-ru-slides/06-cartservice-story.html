@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study: Шаг 3. Строим гипотезы · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="05-cartservice-detection.html">← Предыдущий</a>
+    <a rel="next" href="07-validation.html">Следующий →</a>
+    <span class="slide-count">7 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="cartservice-story">
+<header class="section-head"><span class="num">06</span>
+<h2>Case Study: Шаг 3. Строим гипотезы</h2>
+</header>
+<p><strong>Ведущая гипотеза RCA — скачок потребления CPU в <code>cartservice</code>.</strong> Потребление оказалось на <strong>187% выше прогноза</strong>. Ведущая гипотеза связывает этот скачок с медленным ответом <code>GetCart</code> и ожиданием в сервисе заказов.</p>
+<figure class="diagram"><img src="cartservice-story.drawio.png" alt="Подграф инцидента, численные веса рёбер, корреляции и рейтинг кандидатов"></figure>
+<ol>
+<li><strong>Собираем подграф инцидента.</strong> Сопоставляем симптомы по времени, близости в топологии и типам метрик.</li>
+<li><strong>Взвешиваем рёбра.</strong> У каждой числовой метки на схеме показано, как корреляция пары рядов умножается на аномальность узла назначения и множитель типа связи. Это примеры до нормировки. При построении полного графа RCA выбирает максимальную корреляцию по допустимым парам.</li>
+<li><strong>Ранжируем гипотезы.</strong> Исходящие веса задают вероятности переходов. Personalized PageRank вычисляет доли визитов, которые суммируются по сервису и его операциям. У <code>cartservice</code> самая высокая доля — <strong>11,43%</strong>.</li>
+</ol>
+<p>К гипотезе прилагаются затронутые операции, аномалии и идентификаторы временных рядов для проверки.</p>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/root-cause-analysis/algorithm-short.md">Алгоритм корреляции и ранжирования</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/root-cause-analysis/rca-design.md">Детальное описание алгоритма</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

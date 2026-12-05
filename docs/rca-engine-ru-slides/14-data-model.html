@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Модель данных · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="13-anomaly-model-training.html">← Предыдущий</a>
+
+    <a rel="next" href="15-roadmap.html">Следующий →</a>
+    <span class="slide-count">15 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="data-model">
+<header class="section-head"><span class="num">14</span>
+<h2>Модель данных</h2>
+</header>
+<p><strong>Входные данные</strong> — <a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/orchestrator/rca_orchestrator.py#L130-L145">топология, реестр метрик и временные ряды</a>.</p>
+<p><strong>Результат работы</strong> — <a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#story"><code>Story</code></a> (Инцидент) с обнаруженными аномалиями, подграфом инцидента и ранжированными кандидатами в первопричины.</p>
+<figure class="diagram"><img src="rca-data-model.drawio.png" alt="Связи сущностей в контракте RCA"></figure>
+<ol>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#topology"><strong>Топология</strong></a> — граф сервисов, операций и вызовов с деревьями шагов бизнес-транзакций.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#key-metric-registry-and-metricdefinition"><strong>Реестр метрик</strong></a> — связывает метрику с сервисом или операцией и задаёт способ чтения ряда.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#metrics-storage"><strong>Временной ряд</strong></a> — измеренные значения метрики с отметками времени.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#anomaly-event"><strong>Событие аномалии</strong></a> — фиксирует открытие или закрытие аномалии, значение, прогноз и оценку отклонения.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#story"><strong>Инцидент (<code>Story</code>)</strong></a> — объединяет события аномалий и хранит подграф затронутой топологии.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#verdict"><strong>Вердикт</strong></a> — до трёх кандидатов в первопричины по убыванию <code>score</code>.</li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#troubleshooting"><strong>Диагностика</strong></a> — отдельное поле <code>Story.troubleshooting</code> с промежуточными данными расчёта.</li>
+</ol>
+<h3>Модель топологии</h3>
+<figure class="diagram"><img src="rca-topology-model.drawio.png" alt="Сервисы, операции, вызовы и шаги транзакций"></figure>
+<p><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md#topology">Вызов и шаг транзакции</a> могут ссылаться на <code>Service</code> напрямую, если у него нет операций. Для шага это конечная вершина дерева.</p>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/contracts/entity-contracts.md">Контракт сущностей RCA</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/code/rca/engine/orchestrator/rca_orchestrator.py">Оркестратор прототипа</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/rca-engine-ru-slides/rca-data-model.puml">Исходная схема PlantUML</a></li>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/docs/rca-engine-ru-slides/rca-topology-model.puml">Модель топологии в PlantUML</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <!-- TOC -->
 
 ### Step Input
-* [requirements.md](../requirements.md#scope-1-test_app-application)
+* [requirements.md](../docs/requirements.md#scope-1-test_app-application)
 
 ### Step description
 As a result we should have:

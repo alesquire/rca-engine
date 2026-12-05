@@ -1,0 +1,47 @@
+@startuml
+hide empty methods
+
+package "Prototype input" {
+class "Topology" as Topology {
+  services
+  calls
+  business_transactions
+}
+class MetricDefinition {
+  metric_id
+  entity_id
+  metric_type
+  query / file_name
+}
+class "Time series" as TimeSeries {
+  timestamp
+  value
+}
+}
+
+package "Derived by RCA" {
+class "Anomaly Event" as AnomalyEvent {
+  id
+  metric_id
+  lifecycle
+  value / prediction
+  anomaly_score
+}
+class Story {
+  id / seed_id
+  t_start / t_end
+  anomalies
+  incident_subgraph
+}
+class Verdict {
+  root_cause : Candidate [0..3]
+}
+}
+
+MetricDefinition --> Topology : entity_id
+MetricDefinition ..> TimeSeries : query / file_name
+AnomalyEvent --> MetricDefinition : metric_id
+Story --> Topology : incident_subgraph
+Story *-- "1..*" AnomalyEvent : anomalies
+Story *-- "0..1" Verdict : verdict
+@enduml

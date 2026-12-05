@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка Достоверности · RCA Engine</title>
+  <link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<main class="slide-page">
+  <nav class="slide-nav" aria-label="Навигация по слайдам">
+    <a href="00-cover.html">Содержание</a>
+    <a rel="prev" href="06-cartservice-story.html">← Предыдущий</a>
+    <a rel="next" href="08-status.html">Следующий →</a>
+    <span class="slide-count">8 / 16</span>
+    <button type="button" onclick="window.print()">Печать / сохранить в PDF</button>
+  </nav>
+<section class="section" id="validation">
+<header class="section-head"><span class="num">07</span>
+<h2>Проверка Достоверности</h2>
+</header>
+<p>Отладка модели происходит на эталонных сценариях сбоев. Тестовый сценарий включает <strong>топологию сервисов и операций, временные ряды метрик и заранее известную причину сбоя</strong>. RCA Engine запускается для сценария, получает гипотезы, которые сверяем с известной причиной.</p>
+<blockquote>
+<h3>Простые синтетические модели</h3>
+<p><strong>5 базовых сценариев: 4 со сбоем и 1 без сбоя.</strong></p>
+<p>Генерируем собственные топологии и ряды с контролируемым сбоем. Сценарии с ростом задержки, ошибками или недоступностью помогают отлаживать алгоритм. Прогон без сбоя проверяет ложные срабатывания.</p>
+</blockquote>
+<blockquote>
+<h3>Модели средней сложности из RCAEval</h3>
+<p><strong>3 сценария из RCAEval: Online Boutique, Sock Shop и Train Ticket.</strong></p>
+<p>Берём случаи с внедрёнными сбоями в многосервисных приложениях, например Online Boutique и Sock Shop. Приводим доступную топологию и ряды метрик к формату RCA. Известный источник сбоя используем при оценке результата.</p>
+</blockquote>
+<h2>Как проверяем результат</h2>
+<ol>
+<li><strong>Воспроизводим инцидент.</strong> Обучаем прогноз на данных до сбоя и прогоняем метрики по времени. RCA получает топологию и метрики.</li>
+<li><strong>Сверяем гипотезы.</strong> После прогона сравниваем ранжированный список RCA с известной причиной. Сверяем на одном уровне детализации — сервис, операция или метрика.</li>
+<li><strong>Повторяем после изменений.</strong> На фиксированных сценариях отслеживаем регрессии. Отдельные сценарии оставляем для проверки переносимости настройки.</li>
+</ol>
+<h2>Как измеряем точность</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Что показывает</th>
+<th>Как сравниваем</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AC@k</strong></td>
+<td>Доля кейсов, где истинная причина попала в первые <code>k</code> позиций. <strong>AC@1</strong> проверяет первый ответ, <strong>AC@3</strong> — попадание в первую тройку.</td>
+<td>Фиксируем уровень оценки. Совпадение сервиса, операции и метрики проверяем отдельно.</td>
+</tr>
+<tr>
+<td><strong>Avg@5</strong></td>
+<td>Среднее AC@k для <code>k</code> от 1 до 5 при выбранном протоколе.</td>
+<td>Фиксируем реализацию расчёта и правила для сценариев с несколькими известными причинами.</td>
+</tr>
+</tbody></table>
+
+<div class="project-documents" role="group" aria-label="Документы проекта">
+<div class="project-documents-heading"><span class="project-documents-icon" aria-hidden="true"></span><h3>Документы проекта</h3></div>
+<div class="project-documents-links">
+<ul>
+<li><a href="https://github.com/alesquire/rca-engine/blob/main/data/sample-data/README.md">Набор тестовых сценариев</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

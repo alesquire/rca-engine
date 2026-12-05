@@ -48,11 +48,11 @@ Deliverable of [step.1.30.architecture-refresh.md](../../plan/step.1.30.architec
 ## 2. Applicability constraint: rare incidents
 
 1. Incidents per business transaction occur a few times a year — there is no incident statistic to learn cause→effect strengths from.
-2. This does **not** block causal-model fitting per se: CIRCA-style conditional models are fitted on *healthy* history (abundant), and incidents enter only at inference time ([requirements.md §NFR](../../requirements.md#non-functional-requirements) states the same framing: rare events, rich normal statistics).
+2. This does **not** block causal-model fitting per se: CIRCA-style conditional models are fitted on *healthy* history (abundant), and incidents enter only at inference time ([requirements.md §NFR](../requirements.md#non-functional-requirements) states the same framing: rare events, rich normal statistics).
 3. The real limitation is sharper: a model fitted on the healthy operating envelope has **never observed the fault regime** — healthy telemetry contains no DB at 100% CPU, no timeout cliff, no retry storm — so fitted mechanisms extrapolate exactly where RCA needs them.
    1. Evidence: data-driven causal RCA is fragile on real systems ([How Far Are We? — arXiv 2408.13729](https://arxiv.org/abs/2408.13729)); the field is shifting toward injecting system knowledge instead of discovering everything from data.
 4. Consequence: fault-regime mechanism must come from a source other than incident statistics — the **source code and configuration** ([§3](#3-code-derived-behavior-models-research)), **simulation** ([§3.3](#33-c--digital-twin--in-silico-fault-injection), [§4.6](#46-f6--simulation-based-inference)), or **data that is dense even when incidents are rare** ([§4.1](#41-f1--observability-time-series-foundation-models), [§4.2](#42-f2--topological-hawkes-processes-on-anomaly-events)).
-5. Data-density inventory — what each learning signal actually offers at target volumetrics ([requirements.md](../../requirements.md#non-functional-requirements)):
+5. Data-density inventory — what each learning signal actually offers at target volumetrics ([requirements.md](../requirements.md#non-functional-requirements)):
 
 | Signal | Volume | Enough to learn from? |
 |---|---|---|
@@ -83,14 +83,14 @@ Four families, ordered by increasing ambition; each feeds a specific slot in the
 
 ### 3.3 C — Digital twin / in-silico fault injection
 
-1. A + B compose into a discrete-event simulator of the mesh; injecting the fault catalog ([requirements.md §Fault Scenarios](../../requirements.md#fault-scenarios)) generates unlimited **labeled** incidents — the training corpus [D4](#54-d4--learned-parameters) lacks.
+1. A + B compose into a discrete-event simulator of the mesh; injecting the fault catalog ([requirements.md §Fault Scenarios](../requirements.md#fault-scenarios)) generates unlimited **labeled** incidents — the training corpus [D4](#54-d4--learned-parameters) lacks.
 2. Precedent from domains with scarce fault data: digital twins used to train Bayesian networks for fault diagnostics ([Sensors 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8874643/); [framing](https://arxiv.org/html/2411.01360v1)).
 3. Known trap and mitigation: synthetic performance does not transfer blindly (RCAEval's central finding — [arXiv 2412.17015](https://arxiv.org/abs/2412.17015)); therefore calibrate the twin against real captures (test_app), train only on synthetic, and reserve **all** real incidents as the held-out test set.
 
 ### 3.4 D — LLM-assisted extraction
 
 1. Where deterministic static analysis stops (dynamic dispatch, config indirection, exception-handling semantics), an LLM reads the code **offline** and emits the same structured behavior contracts as [§3.1](#31-a--resilience-contract-extraction).
-2. Runtime stays deterministic — consistent with the NFR "LLM only as exception" ([requirements.md §NFR](../../requirements.md#non-functional-requirements)) — and the extraction tooling pre-stages Phase 4 agentic RCA ([plan.md §Phase 4](../../plan/plan.md)).
+2. Runtime stays deterministic — consistent with the NFR "LLM only as exception" ([requirements.md §NFR](../requirements.md#non-functional-requirements)) — and the extraction tooling pre-stages Phase 4 agentic RCA ([plan.md §Phase 4](../../plan/plan.md)).
 3. External validation of the direction: COCA performs generative RCA for distributed systems **with code knowledge** as a first-class input ([COCA, ICSE'25](https://www.researchgate.net/publication/390354242_COCA_Generative_Root_Cause_Analysis_for_Distributed_Systems_with_Code_Knowledge)).
 
 ## 4. Frontier directions (research)
@@ -116,7 +116,7 @@ Four families, ordered by increasing ambition; each feeds a specific slot in the
    1. Probe quality — forecast-residual severity replaces per-metric baseline fitting in the anomaly engine (upstream, but our probes inherit the quality).
    2. Cold start — zero-shot scoring covers new services with no history, closing the cold-start fallback of [D2](#52-d2--mechanism-based-causal-edge-model).6.
    3. Series **embeddings** — a learned metric-similarity space replaces the hand-set `_M` family-compatibility matrix in Story clustering ([rca-design.md §Anomaly similarity](../root-cause-analysis/rca-design.md#anomaly-similarity-function)).
-3. Fit to volumetrics: designed for billions of ephemeral series — matches the 100k-deployment target ([requirements.md](../../requirements.md#non-functional-requirements)).
+3. Fit to volumetrics: designed for billions of ephemeral series — matches the 100k-deployment target ([requirements.md](../requirements.md#non-functional-requirements)).
 
 ### 4.2 F2 — Topological Hawkes processes on anomaly events
 
@@ -166,7 +166,7 @@ Four families, ordered by increasing ambition; each feeds a specific slot in the
 
 1. CRISP computes the critical path (the longest chain of dependent spans) across large trace volumes and diffs it top-down per endpoint; deployed across ~40k endpoints at Uber ([Uber blog](https://www.uber.com/en-SE/blog/crisp-critical-path-analysis-for-microservice-architectures/); [USENIX ATC'22](https://www.usenix.org/sites/default/files/conference/protected-files/atc22_slides_zhang-zhizhou.pdf)).
 2. Landing slot: for latency Stories, the healthy-vs-incident **critical-path diff of the affected BT** pinpoints the exact operation where the time is lost — a mechanism-level confirmation that metric correlation cannot give.
-3. Cheapest frontier row: deterministic, uses traces the system already assumes ([requirements.md §Telemetry](../../requirements.md#2-telemetry)), and strengthens the BT-scoping differentiator ([rca-design.md §BT Scoping](../root-cause-analysis/rca-design.md#bt-scoping-graph-slice)).
+3. Cheapest frontier row: deterministic, uses traces the system already assumes ([requirements.md §Telemetry](../requirements.md#2-telemetry)), and strengthens the BT-scoping differentiator ([rca-design.md §BT Scoping](../root-cause-analysis/rca-design.md#bt-scoping-graph-slice)).
 
 ### 4.9 Composition map
 
@@ -221,7 +221,7 @@ Four families, ordered by increasing ambition; each feeds a specific slot in the
 2. Corpus for the supervised tier: synthetic incidents generated by the digital twin ([§3.3](#33-c--digital-twin--in-silico-fault-injection)), calibrated against real captures; real incidents stay a held-out test set; the same corpus trains [F3](#43-f3--recurring-failure-localization) failure classes.
 3. The learned model outputs either tuned registry strengths (conservative) or a direct candidate re-scoring function (aggressive) — [Open decision 3](#9-open-decisions).
 4. Guard rails: leave-one-dataset-family-out cross-validation plus the Avg@5 gate ([algorithm-extensions.md §3.13](../root-cause-analysis/algorithm-extensions.md#313-avg5-cross-dataset-generalisation-gate)); a model that only wins in-family is rejected.
-5. Inference stays deterministic — parameters frozen at deploy, no online learning ([requirements.md §NFR](../../requirements.md#non-functional-requirements)).
+5. Inference stays deterministic — parameters frozen at deploy, no online learning ([requirements.md §NFR](../requirements.md#non-functional-requirements)).
 
 ## 6. Component architecture (target)
 
@@ -298,7 +298,7 @@ OL --> CAL : refreshed contracts / models / parameters
 1. **D3 v2 engine**: graphical inference on D2 edges vs queueing-model inversion ([§3.2](#32-b--analytical-queueing-models).4) vs amortized SBI ([§4.6](#46-f6--simulation-based-inference)) — SBI is strongest but gated on the twin.
 2. **Edge-evidence primary source**: metric-level conditional tests (D2) vs event-level Hawkes excitation ([§4.2](#42-f2--topological-hawkes-processes-on-anomaly-events)) — F2 needs no fault-regime extrapolation and is incremental; D2 covers non-event-producing couplings; likely both, weighted.
 3. **D4 ambition**: learn registry strengths only (conservative, interpretable) vs a direct candidate re-scoring function (aggressive) — the twin ([§3.3](#33-c--digital-twin--in-silico-fault-injection)) removes the corpus blocker for the aggressive variant.
-4. **Corpus growth source**: digital twin vs more test_app production captures vs fault-injection on the Scope-1 sample application ([requirements.md §5](../../requirements.md#5-functional-scopes)) — twin proposed as primary, real captures as calibration/test.
+4. **Corpus growth source**: digital twin vs more test_app production captures vs fault-injection on the Scope-1 sample application ([requirements.md §5](../requirements.md#5-functional-scopes)) — twin proposed as primary, real captures as calibration/test.
 5. **Family A scope**: which frameworks/languages the static contract extractor must cover first.
 6. **Incident-memory scope** ([§4.4](#44-f4--incident-memory-and-retrieval)): per-deployment store only vs shared cross-environment knowledge base (privacy/tenancy implications).
 7. **F1 adoption boundary**: embeddings only (Story similarity, low risk) vs also replacing the anomaly engine's baselines (upstream ownership question).
